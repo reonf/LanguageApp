@@ -1,0 +1,26 @@
+# Root .gitignore: rules for the whole repo.
+# Subprojects (web/, backend/) add their own .gitignore for tool-specific output.
+
+# --- Secrets: never commit ---------------------------------------------------
+.env
+.env.*
+!.env.example
+
+# --- Dependencies and build output -------------------------------------------
+node_modules/
+dist/
+coverage/
+
+# --- Logs --------------------------------------------------------------------
+*.log
+
+# --- Operating system files --------------------------------------------------
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Editors and tools -------------------------------------------------------
+.idea/
+*.iml
+.vscode/*
+!.vscode/extensions.json

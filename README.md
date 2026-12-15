@@ -1,0 +1,41 @@
+# LanguageApp
+
+An offline-first German vocabulary app that combines a swipe-based card game with the
+[FSRS](https://github.com/open-spaced-repetition) spaced-repetition algorithm, so words come back across
+days instead of being drilled once and forgotten.
+
+> **Status:** early development (milestone M0: project scaffold). Not usable yet.
+
+## Tech stack
+
+| Part | Technology |
+|---|---|
+| Web app | React, TypeScript, Vite, installable as a PWA, IndexedDB for offline storage |
+| Shared logic | Framework-agnostic TypeScript package (`packages/core`) |
+| Backend | Java 25, Spring Boot, PostgreSQL, Flyway |
+| Infrastructure | Docker Compose, GitHub Actions |
+
+## Repository layout
+
+```
+backend/         Spring Boot API (accounts, sync)
+web/             React PWA (UI only)
+packages/core/   Shared TypeScript logic: domain types, session engine, scheduling, sync
+docs/            Architecture decisions (adr/), glossary, progress log
+```
+
+## Getting started
+
+_Coming in M0: prerequisites and how to run the project locally._
+
+## Architecture
+
+_Coming later: architecture diagram and the offline-first sync design._
+
+## Security
+
+_Coming in M1: summary of the security approach._
+
+## Architecture decisions
+
+See [docs/adr](docs/adr/).
