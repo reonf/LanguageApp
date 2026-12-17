@@ -6,16 +6,22 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
+import org.springframework.context.annotation.Import;
 import org.springframework.http.HttpStatus;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.web.servlet.assertj.MockMvcTester;
 
-/** Starts the full application context and checks it is healthy. */
+/** Starts the full application context against a real PostgreSQL and checks it is healthy. */
 @SpringBootTest
 @AutoConfigureMockMvc
+@Import(TestcontainersConfiguration.class)
 class LanguageAppApplicationTests {
 
     @Autowired
     private MockMvcTester mvc;
+
+    @Autowired
+    private JdbcTemplate jdbc;
 
     @Test
     void healthEndpointReportsUp() {
@@ -34,5 +40,19 @@ class LanguageAppApplicationTests {
     @Test
     void otherActuatorEndpointsAreNotExposed() {
         assertThat(mvc.get().uri("/actuator/env")).hasStatus(HttpStatus.NOT_FOUND);
+    }
+
+    @Test
+    void connectsToPostgres18() {
+        String version = jdbc.queryForObject("SHOW server_version", String.class);
+        assertThat(version).startsWith("18.");
+    }
+
+    @Test
+    void flywayHasRun() {
+        Integer historyTables = jdbc.queryForObject(
+                "SELECT count(*) FROM information_schema.tables WHERE table_name = 'flyway_schema_history'",
+                Integer.class);
+        assertThat(historyTables).isEqualTo(1);
     }
 }

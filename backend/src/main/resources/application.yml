@@ -1,8 +1,24 @@
 # Backend configuration. Profile-specific files (application-<profile>.yml) and environment
-# variables override these values; secrets never go in this file.
+# variables override these values; real secrets never go in this file.
 spring:
   application:
     name: languageapp-backend
+
+  # Database connection. These defaults match the local docker-compose.yml database and are for
+  # development only. Deployments override them with the environment variables
+  # SPRING_DATASOURCE_URL, SPRING_DATASOURCE_USERNAME and SPRING_DATASOURCE_PASSWORD.
+  datasource:
+    url: jdbc:postgresql://localhost:5432/languageapp
+    username: languageapp
+    password: languageapp_dev
+
+  jpa:
+    hibernate:
+      # Flyway owns the schema; Hibernate only checks that entities match the tables, never changes them.
+      ddl-auto: validate
+    # Close the database session when the service layer is done, not after the HTTP response is
+    # written. Prevents hidden lazy-loading queries during JSON serialisation.
+    open-in-view: false
 
 management:
   endpoints:
