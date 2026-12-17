@@ -101,11 +101,45 @@
     required, linear history, no force push or deletion; admins can bypass); Dependabot alerts and security
     updates enabled.
 
+- **M0 step 7 merged** (PR #6), the first merge through the ruleset; CI on `main` green.
+- **M0 step 8, wrap-up** on branch `feature/m0-wrap-up`:
+  - README: prerequisites, first run, running the app, everyday commands, security summary, ADR index, licence.
+  - Licence decided: none for now (all rights reserved); the code stays public to read.
+  - Fresh-clone test: cloned `main` from GitHub and followed the README; `npm ci`, all tests, `./mvnw verify`,
+    Compose, backend health and the web dev server all worked.
+  - `docs/ideas.md`: React Compiler, PostgreSQL 19 upgrade, a single source for the PostgreSQL image tag.
+
+## M0 retrospective
+
+**Result:** a monorepo with a React web app, a platform-free core package and a Spring Boot backend with
+PostgreSQL. CI, CodeQL and Dependabot run on GitHub, and `main` only accepts green pull requests. There are 8 ADRs.
+
+**Went well**
+
+- Small steps with one PR each kept every change reviewable; rebase merges give a readable history on `main`.
+- Throwaway "probe" files proved that guard rails actually fire (no-DOM core, phantom dependencies, floating
+  promises, rules of hooks, Spotless), instead of assuming they do.
+- Testcontainers from the start: tests use the same PostgreSQL as development and production.
+
+**Hurt**
+
+- Windows: script execution policy, then Smart App Control blocking native Node binaries, which forced the
+  move to WSL 2 (ADR 0004).
+- GitHub's web merge recorded the private email as committer (PR #1); fixed with the email privacy setting.
+- Tool versions newer than their ecosystem: TypeScript 7 (ADR 0003), and the Vite template's switch to oxlint.
+
+**Lessons**
+
+- Check the newest versions before choosing, but prefer what the surrounding tools support.
+- Verify on a clean machine (fresh clone, CI), not only in the working copy.
+
 ### Next
 
-- M0 step 8: wrap-up (README getting-started review, M0 retrospective).
+- M1: backend auth (register, login, refresh), user model with `plan`, OpenAPI spec, threat model, security
+  baseline (headers, CORS, rate limiting, RFC 9457 errors). Starts with design decisions: token storage,
+  password hashing, rate-limiting approach.
 - Open VS Code in WSL mode and install the extensions on the WSL side, if not done yet.
 
 ### Open questions
 
-- Licence for the public repo (no licence = all rights reserved; fine for now).
+- None open. (Licence decided: none for now.)

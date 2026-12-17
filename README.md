@@ -7,7 +7,8 @@ An offline-first German vocabulary app that combines a swipe-based card game wit
 [FSRS](https://github.com/open-spaced-repetition) spaced-repetition algorithm, so words come back across
 days instead of being drilled once and forgotten.
 
-> **Status:** early development (milestone M0: project scaffold). Not usable yet.
+> **Status:** early development. Milestone M0 (project scaffold, local infrastructure, CI) is complete; M1
+> (accounts and the security baseline) is next. Not usable yet.
 
 ## Tech stack
 
@@ -16,39 +17,69 @@ days instead of being drilled once and forgotten.
 | Web app        | React, TypeScript, Vite, installable as a PWA, IndexedDB for offline storage |
 | Shared logic   | Framework-agnostic TypeScript package (`packages/core`)                      |
 | Backend        | Java 25, Spring Boot, PostgreSQL, Flyway                                     |
-| Infrastructure | Docker Compose, GitHub Actions                                               |
+| Testing        | Vitest, React Testing Library, JUnit 5, Testcontainers                       |
+| Infrastructure | Docker Compose, GitHub Actions, CodeQL, Dependabot                           |
 
 ## Repository layout
 
 ```
-backend/         Spring Boot API (accounts, sync)
-web/             React PWA (UI only)
-packages/core/   Shared TypeScript logic: domain types, session engine, scheduling, sync
-docs/            Architecture decisions (adr/), glossary, progress log
+backend/            Spring Boot API (accounts, sync)
+web/                React PWA (UI only)
+packages/core/      Shared TypeScript logic: domain types, session engine, scheduling, sync
+docs/               Architecture decisions (adr/), glossary, progress log, ideas
+.github/            CI workflows (build, test, CodeQL) and Dependabot configuration
+docker-compose.yml  Local PostgreSQL for development
 ```
 
 ## Getting started
 
-_Full prerequisites coming in M0._ Web app and shared package (needs Node.js 26):
+### Prerequisites
+
+| Tool    | Version | Notes                                                                        |
+| ------- | ------- | ---------------------------------------------------------------------------- |
+| Git     | any     |                                                                              |
+| Node.js | 26      | Pinned in `.nvmrc`; with [nvm](https://github.com/nvm-sh/nvm): `nvm install` |
+| Java    | 25      | Any JDK 25, e.g. Eclipse Temurin. Maven itself is downloaded by `./mvnw`     |
+| Docker  | recent  | For the development database and the backend tests (Testcontainers)          |
+
+On Windows, develop inside WSL 2 with the repository on the Linux file system, and enable Docker Desktop's
+WSL integration ([ADR 0004](docs/adr/0004-develop-inside-wsl2.md)).
+
+### First run
 
 ```sh
-npm install          # install all workspaces
-npm run dev -w web   # start the web app on http://localhost:5173
-npm test             # run all tests
-npm run lint         # lint the whole repo
+git clone https://github.com/reonf/LanguageApp.git
+cd LanguageApp
+npm ci                     # install the exact dependency versions for all workspaces
+
+npm test                   # web and core tests
+(cd backend && ./mvnw verify)   # backend build and tests (starts a throwaway PostgreSQL in Docker)
 ```
 
-Backend (needs Java 25 and Docker; Maven is downloaded by the wrapper):
+### Running the app
 
 ```sh
-cp .env.example .env     # local database settings (optional: the defaults work)
-docker compose up -d     # start PostgreSQL in the background
-cd backend
-./mvnw spring-boot:run   # start the API on http://localhost:8080
-./mvnw verify            # compile, test (needs Docker) and check formatting
-./mvnw spotless:apply    # format the Java code
-docker compose down      # stop PostgreSQL (data is kept)
+docker compose up -d                     # start PostgreSQL in the background
+(cd backend && ./mvnw spring-boot:run)   # API on http://localhost:8080 (health: /actuator/health)
+npm run dev -w web                       # in a second terminal: web app on http://localhost:5173
+docker compose down                      # stop PostgreSQL when done (data is kept)
 ```
+
+The development database settings have working defaults. To change them, copy `.env.example` to `.env`
+(git-ignored) and follow the comments in it.
+
+### Everyday commands
+
+| Command                                 | What it does                                           |
+| --------------------------------------- | ------------------------------------------------------ |
+| `npm run lint`                          | ESLint (type-aware) across the TypeScript code         |
+| `npm run format` / `format:check`       | Prettier: rewrite / only check formatting              |
+| `npm run typecheck`                     | TypeScript compiler checks for all workspaces          |
+| `npm test` / `npm run build`            | Tests / production build for all workspaces            |
+| `./mvnw verify` (in `backend/`)         | Compile, test and check Java formatting (what CI runs) |
+| `./mvnw spotless:apply` (in `backend/`) | Format the Java code                                   |
+
+CI runs the same checks on every pull request; `main` only accepts changes that pass them.
 
 ## Architecture
 
@@ -56,8 +87,28 @@ _Coming later: architecture diagram and the offline-first sync design._
 
 ## Security
 
-_Coming in M1: summary of the security approach._
+The full approach (threat model, authorization, validation, rate limiting) arrives with M1. In place already:
+
+- CodeQL static analysis of the Java, TypeScript and workflow code on every pull request.
+- Dependabot version updates and security alerts for npm, Maven, GitHub Actions and Docker images.
+- GitHub Actions pinned to commit SHAs, with read-only workflow permissions.
+- Secret scanning with push protection; secrets live in git-ignored `.env` files, never in the repository.
+- The only public backend endpoint is a health check that reveals no details.
 
 ## Architecture decisions
 
-See [docs/adr](docs/adr/).
+Significant decisions are recorded as [ADRs](docs/adr/):
+
+1. [Record architecture decisions](docs/adr/0001-record-architecture-decisions.md)
+2. [Monorepo with npm workspaces](docs/adr/0002-monorepo-with-npm-workspaces.md)
+3. [TypeScript 6 until tooling supports 7](docs/adr/0003-typescript-6-until-tooling-supports-7.md)
+4. [Develop inside WSL 2](docs/adr/0004-develop-inside-wsl2.md)
+5. [Web app tooling](docs/adr/0005-web-app-tooling.md)
+6. [Backend build and formatting](docs/adr/0006-backend-build-and-formatting.md)
+7. [Local database with Docker Compose](docs/adr/0007-local-database-with-docker-compose.md)
+8. [CI and supply-chain security](docs/adr/0008-ci-and-supply-chain-security.md)
+
+## Licence
+
+All rights reserved. The source code is public to read, but no licence to use, copy or distribute it is
+granted.
