@@ -8,12 +8,12 @@ days instead of being drilled once and forgotten.
 
 ## Tech stack
 
-| Part | Technology |
-|---|---|
-| Web app | React, TypeScript, Vite, installable as a PWA, IndexedDB for offline storage |
-| Shared logic | Framework-agnostic TypeScript package (`packages/core`) |
-| Backend | Java 25, Spring Boot, PostgreSQL, Flyway |
-| Infrastructure | Docker Compose, GitHub Actions |
+| Part           | Technology                                                                   |
+| -------------- | ---------------------------------------------------------------------------- |
+| Web app        | React, TypeScript, Vite, installable as a PWA, IndexedDB for offline storage |
+| Shared logic   | Framework-agnostic TypeScript package (`packages/core`)                      |
+| Backend        | Java 25, Spring Boot, PostgreSQL, Flyway                                     |
+| Infrastructure | Docker Compose, GitHub Actions                                               |
 
 ## Repository layout
 

@@ -6,7 +6,7 @@
 ## Context
 
 This project makes many technical decisions (libraries, protocols, data model, security). Months later, the
-code shows *what* was decided but not *why*, or which alternatives were rejected. The project is also a
+code shows _what_ was decided but not _why_, or which alternatives were rejected. The project is also a
 portfolio piece, so the reasoning behind each decision has to be explainable.
 
 ## Options considered
@@ -28,5 +28,5 @@ the old one.
 ## Consequences
 
 - Every significant decision costs a few minutes of writing.
-- The history of *why* the system looks the way it does is kept next to the code and shows up in PRs.
+- The history of _why_ the system looks the way it does is kept next to the code and shows up in PRs.
 - New contributors (and interviewers) can read the decisions in order.
