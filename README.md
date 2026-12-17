@@ -35,13 +35,16 @@ npm test             # run all tests
 npm run lint         # lint the whole repo
 ```
 
-Backend (needs Java 25; Maven is downloaded by the wrapper):
+Backend (needs Java 25 and Docker; Maven is downloaded by the wrapper):
 
 ```sh
+cp .env.example .env     # local database settings (optional: the defaults work)
+docker compose up -d     # start PostgreSQL in the background
 cd backend
 ./mvnw spring-boot:run   # start the API on http://localhost:8080
-./mvnw verify            # compile, test and check formatting
+./mvnw verify            # compile, test (needs Docker) and check formatting
 ./mvnw spotless:apply    # format the Java code
+docker compose down      # stop PostgreSQL (data is kept)
 ```
 
 ## Architecture

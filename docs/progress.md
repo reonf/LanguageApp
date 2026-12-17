@@ -74,9 +74,21 @@
   - Verified: `./mvnw verify` passes (3 tests, format check); the packaged jar starts in about 2 s and
     `/actuator/health` returns `UP`; a misformatted file fails `spotless:check`.
 
+- **M0 step 5 merged** (PR #4).
+- **M0 step 6** on branch `feature/postgres`: local database
+  ([ADR 0007](adr/0007-local-database-with-docker-compose.md)).
+  - `docker-compose.yml`: `postgres:18-alpine` only, bound to `127.0.0.1`, named volume, `pg_isready` health
+    check. `.env.example` documents the development settings.
+  - Backend: Spring Data JPA, Flyway (+ `flyway-database-postgresql`), PostgreSQL driver. `ddl-auto: validate`,
+    `open-in-view: false`. No migrations yet (first one in M1).
+  - Tests use Testcontainers (`@ServiceConnection`, same image as Compose); new tests check the PostgreSQL
+    version and that Flyway ran.
+  - Verified: `./mvnw verify` passes (5 tests); against the Compose database the backend starts, Flyway creates
+    its history table, and health is `UP`; without a database the backend fails fast at startup.
+
 ### Next
 
-- M0 step 6: Docker Compose with PostgreSQL; add JPA, Flyway and the PostgreSQL driver to the backend.
+- M0 step 7: GitHub Actions CI (lint, typecheck, test and build for web/core; `./mvnw verify` for the backend).
 - Open VS Code in WSL mode and install the extensions on the WSL side, if not done yet.
 
 ### Open questions

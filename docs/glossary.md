@@ -11,8 +11,14 @@ choice and consequences. Stored in `docs/adr/`.
 **Bundler:** a tool that combines many source files and their imports into a few optimised files the browser
 can load. Vite bundles with Rolldown for production builds.
 
+**Connection pool:** a set of open database connections the app reuses, because opening one is slow. Spring Boot
+uses HikariCP (`HikariPool-1` in the logs).
+
 **Container:** a running, isolated instance of an image. It has its own filesystem and processes but shares
 the host's kernel, so it starts in seconds (unlike a full virtual machine).
+
+**Database migration:** a versioned SQL script that changes the schema one step (create a table, add a column).
+Applied in order and never edited afterwards, so every database reaches the same state.
 
 **Docker Compose:** a tool that starts several containers from one YAML file (`docker-compose.yml`),
 including their networks, volumes and environment variables. `docker compose up` starts everything.
@@ -29,6 +35,12 @@ that most editors apply automatically.
 **Fast Refresh:** React's hot reloading in development: an edited component is swapped in place without
 reloading the page or losing its state. Works only when a file exports nothing but components.
 
+**Flyway:** a migration tool. At startup it applies new `V<n>__<name>.sql` files and records them in the
+`flyway_schema_history` table.
+
+**Health check (Docker):** a command Docker runs inside a container to decide whether it is "healthy", not just
+running; for PostgreSQL, `pg_isready`.
+
 **Hook (React):** a function starting with `use` (`useState`, `useEffect`, ...) that gives a component state
 or side effects. Hooks must be called at the top level of a component, in the same order on every render.
 
@@ -38,6 +50,9 @@ to a class, where the container is an object.
 **JAVA_HOME:** an environment variable pointing to the JDK folder. Build tools and IDEs use it to find Java.
 
 **JDK (Java Development Kit):** the Java compiler, runtime and tools. We use Eclipse Temurin 25 (LTS).
+
+**JPA / Hibernate:** JPA is Java's standard API for mapping objects to tables (an ORM); Hibernate is the
+implementation Spring uses. Spring Data JPA generates repository queries on top of it.
 
 **jsdom:** a JavaScript implementation of the browser DOM that runs in Node, so component tests can render
 HTML without a real browser.
@@ -63,6 +78,9 @@ downloads dependencies to `~/.m2` and runs a fixed lifecycle (`compile`, `test`,
 **Monorepo:** one Git repository that contains several projects (here: backend, web, core) that are versioned
 and changed together.
 
+**Named volume (Docker):** storage managed by Docker that outlives containers; our database files live in the
+`postgres-data` volume. `docker compose down -v` deletes it.
+
 **Node.js:** a JavaScript runtime outside the browser. It runs the frontend tooling (Vite, TypeScript, tests).
 
 **npm:** Node's default package manager. `package.json` lists dependencies (like `pom.xml`), `node_modules/`
@@ -86,6 +104,9 @@ fails the build if any file is not formatted. We use it with Palantir Java Forma
 
 **Spring Boot starter:** a dependency that bundles everything for one feature with compatible versions, e.g.
 `spring-boot-starter-webmvc` brings Spring MVC, an embedded Tomcat server and Jackson for JSON.
+
+**Testcontainers:** a library that starts real services (here PostgreSQL) in throwaway Docker containers for
+tests, so tests run against the real database instead of a fake or an in-memory substitute.
 
 **Token scopes:** the permissions an access token carries, for example `repo` (read/write repositories) or
 `workflow` (change CI workflow files).
