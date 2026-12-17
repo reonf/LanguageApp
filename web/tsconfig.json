@@ -1,0 +1,10 @@
+{
+  // "Solution" file: compiles nothing itself, only points at the two real projects.
+  // The browser app code and the Node-side build config need different global types,
+  // so they are type-checked separately. `tsc -b` builds both.
+  "files": [],
+  "references": [
+    { "path": "./tsconfig.app.json" },
+    { "path": "./tsconfig.node.json" }
+  ]
+}
