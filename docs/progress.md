@@ -23,11 +23,12 @@
   skeleton (ADR template, ADR 0001, glossary, ideas), README skeleton. Local-only tool files are excluded via
   `.git/info/exclude`. Public repo created and pushed: https://github.com/reonf/LanguageApp
 
-## Session 4 — 2026-12-17: M0 step 2
+## Session 4 — 2026-12-17: M0 steps 2 and 3, move to WSL 2
 
 ### Done
 
-- **M0 step 2 done** on branch `feature/foundation-root`:
+- **M0 step 2 done and merged** (PR #1, rebase merge). GitHub's web merge recorded the real email as
+  committer; fixed by enabling GitHub's email privacy setting and force-pushing the recreated commits.
   - npm workspaces ([ADR 0002](adr/0002-monorepo-with-npm-workspaces.md)); TypeScript 6.0.3, because
     `typescript-eslint` doesn't support 7 yet ([ADR 0003](adr/0003-typescript-6-until-tooling-supports-7.md)).
   - Root `package.json` (workspaces, engines, scripts), `.nvmrc`, `tsconfig.base.json` (strict, no DOM),
@@ -36,12 +37,21 @@
     `eslint-config-prettier`, `eslint-plugin-import-x`. Prettier uses its default settings.
   - Verified: `npm run lint` and `npm run format:check` pass; the phantom-dependency rule rejects an
     undeclared import.
+- **Moved development into WSL 2** ([ADR 0004](adr/0004-develop-inside-wsl2.md)): Windows Smart App Control
+  blocked Rolldown's native binary, so Vitest could not start on Windows.
+  - Ubuntu 26.04 LTS (user `reonf`), Node 26.15 via nvm, Temurin 25.0.5.1 via SDKMAN!, GitHub CLI
+    2.108 (logged in), Git with the noreply email, Docker Desktop WSL integration enabled.
+  - Project now lives at `~/dev/LanguageApp` (Linux file system). The old Windows copy at
+    `C:\Users\reonf\Documents\Dev\LanguageApp` is no longer used.
+- **M0 step 3 done** on branch `feature/core-package`: `@languageapp/core` (consumed by `web` as TypeScript
+  source), Vitest 5.1 declared in core, a tsconfig with no DOM and no ambient `@types`. Verified: test passes;
+  `window` and `process` fail to compile in core.
 
 ### Next
 
-- Open and merge the PR for step 2.
-- M0 step 3: `packages/core` (TypeScript library, Vitest, DOM-free tsconfig). Consider switching ESLint to
-  type-aware rules (`recommendedTypeChecked`) once a package tsconfig exists.
+- Open VS Code in WSL mode (`code ~/dev/LanguageApp` from the Ubuntu terminal) and install the extensions on
+  the WSL side.
+- M0 step 4: `web` (React + Vite). Consider switching ESLint to type-aware rules (`recommendedTypeChecked`).
 
 ### Open questions
 
