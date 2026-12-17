@@ -47,11 +47,27 @@
   source), Vitest 5.1 declared in core, a tsconfig with no DOM and no ambient `@types`. Verified: test passes;
   `window` and `process` fail to compile in core.
 
+## Session 5 — 2026-12-17: M0 step 4
+
+### Done
+
+- **M0 step 4** on branch `feature/web-app`: the `@languageapp/web` workspace
+  ([ADR 0005](adr/0005-web-app-tooling.md)).
+  - Scaffolded from the Vite 8 `react-ts` template, then aligned with the root tooling (ESLint instead of
+    oxlint, TypeScript 6, strict base tsconfig); demo assets removed. React 19.3, `@vitejs/plugin-react`.
+  - Two TypeScript projects: `tsconfig.app.json` (browser, DOM) and `tsconfig.node.json` (`vite.config.ts`).
+  - Component tests: Vitest + jsdom + React Testing Library + jest-dom; a smoke test renders `App`, which
+    imports from `@languageapp/core`.
+  - ESLint switched to type-aware rules (`recommendedTypeChecked`) repo-wide; `react-hooks` and
+    `react-refresh` rules for `web/src`.
+  - Verified: lint, typecheck, tests (core 1, web 2), production build and format check pass; the dev server
+    serves the app; probe files confirmed that `no-floating-promises` and `rules-of-hooks` fire.
+
 ### Next
 
 - Open VS Code in WSL mode (`code ~/dev/LanguageApp` from the Ubuntu terminal) and install the extensions on
-  the WSL side.
-- M0 step 4: `web` (React + Vite). Consider switching ESLint to type-aware rules (`recommendedTypeChecked`).
+  the WSL side, if not done yet.
+- M0 step 5: `backend` (Spring Boot). Decide Maven or Gradle first.
 
 ### Open questions
 
