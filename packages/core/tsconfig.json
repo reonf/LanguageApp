@@ -1,0 +1,11 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    // Platform-free by design (no React, no DOM, no Node). The base config has no "DOM" lib,
+    // and an empty "types" list stops ambient globals from @types packages (e.g. Node's
+    // `process`) leaking in. Anything platform-specific must come in through an interface.
+    "types": [],
+    "noEmit": true
+  },
+  "include": ["src"]
+}
