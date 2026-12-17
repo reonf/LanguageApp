@@ -86,9 +86,22 @@
   - Verified: `./mvnw verify` passes (5 tests); against the Compose database the backend starts, Flyway creates
     its history table, and health is `UP`; without a database the backend fails fast at startup.
 
+- **M0 step 6 merged** (PR #5).
+- **M0 step 7** on branch `feature/ci`: CI and supply-chain security
+  ([ADR 0008](adr/0008-ci-and-supply-chain-security.md)).
+  - `ci.yml`: parallel jobs `web + core` (npm ci, lint, format check, typecheck, test, build) and `backend`
+    (`./mvnw -B verify` with Testcontainers). Read-only token, outdated PR runs cancelled.
+  - All actions pinned to commit SHAs.
+  - `codeql.yml`: CodeQL for Java, TypeScript and the workflows (PRs, main, weekly).
+  - `dependabot.yml`: weekly grouped updates for npm, Maven, Actions and the Compose image; TypeScript,
+    `@types/node` and PostgreSQL majors ignored.
+  - README badges for CI and CodeQL.
+
 ### Next
 
-- M0 step 7: GitHub Actions CI (lint, typecheck, test and build for web/core; `./mvnw verify` for the backend).
+- Ruleset on `main` (PR only, both CI jobs required, linear history) and Dependabot security updates, once CI has
+  run on GitHub.
+- M0 step 8: wrap-up (README getting-started review, M0 retrospective).
 - Open VS Code in WSL mode and install the extensions on the WSL side, if not done yet.
 
 ### Open questions
