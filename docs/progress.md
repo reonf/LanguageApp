@@ -96,11 +96,13 @@
   - `dependabot.yml`: weekly grouped updates for npm, Maven, Actions and the Compose image; TypeScript,
     `@types/node` and PostgreSQL majors ignored.
   - README badges for CI and CodeQL.
+  - First GitHub run green: `web + core` 18 s, `backend` 56 s, CodeQL (actions, Java, TypeScript) passed.
+  - Repository settings: ruleset "Protect main" (PR only, rebase merges only, `web + core` and `backend`
+    required, linear history, no force push or deletion; admins can bypass); Dependabot alerts and security
+    updates enabled.
 
 ### Next
 
-- Ruleset on `main` (PR only, both CI jobs required, linear history) and Dependabot security updates, once CI has
-  run on GitHub.
 - M0 step 8: wrap-up (README getting-started review, M0 retrospective).
 - Open VS Code in WSL mode and install the extensions on the WSL side, if not done yet.
 
