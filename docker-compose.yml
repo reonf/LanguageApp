@@ -1,0 +1,30 @@
+# Local development infrastructure. Start: `docker compose up -d`. Stop: `docker compose down`
+# (add `-v` to also delete the database volume). The backend itself runs via ./mvnw (ADR 0007).
+name: languageapp
+
+services:
+  postgres:
+    # Major version pinned; the tag still receives patch releases (18.x).
+    image: postgres:18-alpine
+    environment:
+      # Values come from .env (copy .env.example); the defaults match backend/application.yml.
+      POSTGRES_DB: ${POSTGRES_DB:-languageapp}
+      POSTGRES_USER: ${POSTGRES_USER:-languageapp}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-languageapp_dev}
+    ports:
+      # Bound to localhost only, so the database isn't reachable from other machines on the network.
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      # Named volume: data survives `docker compose down` and container re-creation.
+      # PostgreSQL 18+ images keep their data in a versioned subfolder of /var/lib/postgresql.
+      - postgres-data:/var/lib/postgresql
+    healthcheck:
+      # "Healthy" once PostgreSQL accepts connections ($$ escapes $ for Compose).
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+volumes:
+  postgres-data:
