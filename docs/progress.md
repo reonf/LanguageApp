@@ -1,48 +1,48 @@
 # Progress log
 
-## Session 1 — 2026-12-13
+## Sessions 1–3 — 2026-12-13 to 2026-12-15: machine setup and M0 step 1
 
 ### Done
-- Reviewed the project brief and plan.
-- Renamed the working title from "Kartenstapel" to **LanguageApp**.
-- Checked the dev machine:
-  - Installed: Git 2.56 (user.name and user.email set), VS Code, winget.
-  - Missing: WSL 2, Node.js LTS, JDK 25 (no `JAVA_HOME`), Docker Desktop, GitHub CLI.
-  - VS Code has only C#/.NET extensions; the Java/TS extensions are not installed yet.
-  - Maven/Gradle are not needed globally (we'll use the build wrapper).
 
-## Session 2 — 2026-12-14
+- Reviewed the project brief; renamed the working title from "Kartenstapel" to **LanguageApp**.
+- **Machine setup complete:**
+  - WSL 2 (no Linux distribution; Docker Desktop doesn't need one)
+  - Node.js v26.15.0 (LTS), npm 11.21.3. Fixed the PowerShell "running scripts is disabled" error with
+    `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`.
+  - Temurin JDK 25.0.5.1, `JAVA_HOME` set by the installer
+  - Docker Desktop: engine 29.10.1, Compose v5.8.1; `docker run hello-world` works. The engine only came up
+    after signing out and starting Docker Desktop.
+  - GitHub CLI 2.106.1, logged in as `reonf`. The first `gh auth login` failed with a transient GitHub
+    `request_failed` error; a retry worked.
+  - Git: `init.defaultBranch main`; email switched to the GitHub noreply address.
+  - VS Code extensions: Java pack, Spring Boot pack, ESLint, Prettier, Vitest, Playwright, Container Tools,
+    GitHub Actions, EditorConfig. (No IntelliJ; VS Code is used for Java and TypeScript.)
+- **M0 plan approved**, 8 steps: repo hygiene, JS workspace root, packages/core, web, backend, Docker Compose,
+  CI, wrap-up.
+- **M0 step 1 done:** `git init`, `.gitignore`, `.gitattributes` (LF line endings), `.editorconfig`, docs
+  skeleton (ADR template, ADR 0001, glossary, ideas), README skeleton. Local-only tool files are excluded via
+  `.git/info/exclude`. Public repo created and pushed: https://github.com/reonf/LanguageApp
+
+## Session 4 — 2026-12-17: M0 step 2
 
 ### Done
-- Checked the machine again: nothing new installed since session 1.
-- WSL 2 is installed and working (`wsl --status` shows "Default Version: 2"). No Linux distribution is installed; Docker Desktop doesn't need one.
 
-- Session 3 (2026-12-15): Node.js v26.15.0 (LTS) and npm 11.21.3 installed. Fixed the PowerShell "running scripts is disabled" error for `npm` with `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`.
-- Temurin JDK 25.0.5.1 installed; `JAVA_HOME` set by the installer.
-
-- Docker Desktop installed: client and engine 29.10.1, Compose v5.8.1. `docker run hello-world` works. (Docker Desktop needed a sign-out/start before the engine came up.)
-
-- GitHub CLI 2.106.1 installed; logged in as `reonf` (HTTPS, token in the Windows keyring). The first `gh auth login` failed with a transient GitHub `request_failed` error; a retry worked.
-- IntelliJ is not installed, so we use VS Code for both Java and TypeScript.
-
-- `git config --global init.defaultBranch main` set.
-- VS Code extensions installed: Java pack, Spring Boot pack, ESLint, Prettier, Vitest, Playwright, Container Tools, GitHub Actions, EditorConfig.
-- **Machine setup complete.**
+- **M0 step 2 done** on branch `feature/foundation-root`:
+  - npm workspaces ([ADR 0002](adr/0002-monorepo-with-npm-workspaces.md)); TypeScript 6.0.3, because
+    `typescript-eslint` doesn't support 7 yet ([ADR 0003](adr/0003-typescript-6-until-tooling-supports-7.md)).
+  - Root `package.json` (workspaces, engines, scripts), `.nvmrc`, `tsconfig.base.json` (strict, no DOM),
+    `eslint.config.js`, `.prettierignore`.
+  - Dev dependencies: `typescript`, `eslint`, `@eslint/js`, `typescript-eslint`, `prettier`,
+    `eslint-config-prettier`, `eslint-plugin-import-x`. Prettier uses its default settings.
+  - Verified: `npm run lint` and `npm run format:check` pass; the phantom-dependency rule rejects an
+    undeclared import.
 
 ### Next
-Propose the M0 plan and get Reon's approval before starting.
 
-### Machine setup checklist (done)
-
-Install the tools one at a time, confirming each before moving on:
-1. WSL 2 (`wsl --install` in an admin PowerShell, then reboot)
-2. Node.js LTS (`winget install OpenJS.NodeJS.LTS`)
-3. JDK 25, Temurin (`winget install EclipseAdoptium.Temurin.25.JDK`), then check `JAVA_HOME`
-4. Docker Desktop (`winget install Docker.DockerDesktop`)
-5. GitHub CLI (`winget install GitHub.cli`, then `gh auth login`)
-6. `git config --global init.defaultBranch main`
-7. VS Code extensions (list in session 1 chat; depends on the IntelliJ question)
-
-Then propose the step-by-step M0 plan and wait for approval.
+- Open and merge the PR for step 2.
+- M0 step 3: `packages/core` (TypeScript library, Vitest, DOM-free tsconfig). Consider switching ESLint to
+  type-aware rules (`recommendedTypeChecked`) once a package tsconfig exists.
 
 ### Open questions
+
+- Licence for the public repo (no licence = all rights reserved; fine for now).
