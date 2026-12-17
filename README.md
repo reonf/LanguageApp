@@ -26,7 +26,14 @@ docs/            Architecture decisions (adr/), glossary, progress log
 
 ## Getting started
 
-_Coming in M0: prerequisites and how to run the project locally._
+_Full prerequisites coming in M0._ With Node.js 26 installed:
+
+```sh
+npm install          # install all workspaces
+npm run dev -w web   # start the web app on http://localhost:5173
+npm test             # run all tests
+npm run lint         # lint the whole repo
+```
 
 ## Architecture
 
