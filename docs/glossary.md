@@ -11,6 +11,12 @@ choice and consequences. Stored in `docs/adr/`.
 **Bundler:** a tool that combines many source files and their imports into a few optimised files the browser
 can load. Vite bundles with Rolldown for production builds.
 
+**CI (Continuous Integration):** automatically building and testing every change on a clean machine, so broken
+code is caught before it reaches `main`.
+
+**CodeQL:** GitHub's static analysis engine. It turns code into a queryable database and runs security queries
+(injection, XSS, ...) against it; findings appear in the repository's Security tab.
+
 **Connection pool:** a set of open database connections the app reuses, because opening one is slow. Spring Boot
 uses HikariCP (`HikariPool-1` in the logs).
 
@@ -19,6 +25,9 @@ the host's kernel, so it starts in seconds (unlike a full virtual machine).
 
 **Database migration:** a versioned SQL script that changes the schema one step (create a table, add a column).
 Applied in order and never edited afterwards, so every database reaches the same state.
+
+**Dependabot:** a GitHub bot that opens pull requests to update outdated dependencies and alerts on known
+vulnerabilities (CVEs) in the ones you use.
 
 **Docker Compose:** a tool that starts several containers from one YAML file (`docker-compose.yml`),
 including their networks, volumes and environment variables. `docker compose up` starts everything.
@@ -37,6 +46,10 @@ reloading the page or losing its state. Works only when a file exports nothing b
 
 **Flyway:** a migration tool. At startup it applies new `V<n>__<name>.sql` files and records them in the
 `flyway_schema_history` table.
+
+**GitHub Actions:** GitHub's automation platform. A _workflow_ (YAML in `.github/workflows/`) contains _jobs_
+that run on fresh virtual machines (_runners_); each job is a list of _steps_: shell commands or reusable
+_actions_.
 
 **Health check (Docker):** a command Docker runs inside a container to decide whether it is "healthy", not just
 running; for PostgreSQL, `pg_isready`.
@@ -92,6 +105,9 @@ code, you approve it in a browser, and the device receives an access token.
 **PATH:** an environment variable listing the folders the shell searches for commands like `node` or `java`.
 Open terminals keep their old copy, so open a new one after installing tools.
 
+**Pinning (to a commit SHA):** referencing an action by its full commit hash instead of a tag. A tag can be moved
+to different code; a hash can't, which protects against supply-chain attacks.
+
 **React Testing Library (RTL):** a library for testing components the way a user sees them: find elements by
 role or visible text, not by internal implementation details. jest-dom adds matchers like
 `toBeInTheDocument()`.
@@ -99,11 +115,19 @@ role or visible text, not by internal implementation details. jest-dom adds matc
 **Repository (Git):** the `.git/` folder holding all commits, branches and history. The files around it are
 the **working tree**.
 
+**Required status check:** a CI job that must pass before a pull request can be merged; set in a ruleset.
+
+**Ruleset (GitHub):** repository rules for branches, e.g. "changes to `main` only via pull request, CI must pass,
+no force pushes". The newer replacement for branch protection rules.
+
 **Spotless:** a build plugin that applies a code formatter. `spotless:apply` rewrites files, `spotless:check`
 fails the build if any file is not formatted. We use it with Palantir Java Format.
 
 **Spring Boot starter:** a dependency that bundles everything for one feature with compatible versions, e.g.
 `spring-boot-starter-webmvc` brings Spring MVC, an embedded Tomcat server and Jackson for JSON.
+
+**Supply-chain attack:** compromising software through something it depends on (a library, a build tool, a CI
+action) instead of attacking it directly.
 
 **Testcontainers:** a library that starts real services (here PostgreSQL) in throwaway Docker containers for
 tests, so tests run against the real database instead of a fake or an in-memory substitute.

@@ -1,5 +1,8 @@
 # LanguageApp
 
+[![CI](https://github.com/reonf/LanguageApp/actions/workflows/ci.yml/badge.svg)](https://github.com/reonf/LanguageApp/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/reonf/LanguageApp/actions/workflows/codeql.yml/badge.svg)](https://github.com/reonf/LanguageApp/actions/workflows/codeql.yml)
+
 An offline-first German vocabulary app that combines a swipe-based card game with the
 [FSRS](https://github.com/open-spaced-repetition) spaced-repetition algorithm, so words come back across
 days instead of being drilled once and forgotten.
