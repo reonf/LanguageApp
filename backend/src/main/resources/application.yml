@@ -1,0 +1,16 @@
+# Backend configuration. Profile-specific files (application-<profile>.yml) and environment
+# variables override these values; secrets never go in this file.
+spring:
+  application:
+    name: languageapp-backend
+
+management:
+  endpoints:
+    web:
+      exposure:
+        # Expose only the health endpoint over HTTP (other actuator endpoints can leak internals).
+        include: health
+  endpoint:
+    health:
+      # Report only UP/DOWN to callers, never details about the database or disk.
+      show-details: never
