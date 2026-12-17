@@ -2,6 +2,9 @@
 
 Terms introduced while building this project, in plain words. Alphabetical.
 
+**Actuator (Spring Boot):** a module that adds operational endpoints such as `/actuator/health`, which Docker and
+hosting platforms call to check whether the app is alive. Only expose what is needed: others can leak internals.
+
 **ADR (Architecture Decision Record):** a short document recording one technical decision: context, options,
 choice and consequences. Stored in `docs/adr/`.
 
@@ -48,6 +51,15 @@ Windows traditionally uses CRLF. `.gitattributes` makes Git store LF in the repo
 **LTS (Long-Term Support):** a release line that gets security fixes for years. Preferred for projects
 over the newest, short-lived release.
 
+**Maven coordinates (groupId, artifactId, version):** the three values that identify a Java library or project,
+e.g. `io.github.reonf:languageapp-backend:0.0.1-SNAPSHOT`. `SNAPSHOT` marks a version still in development.
+
+**Maven Wrapper (`mvnw`):** a small script committed to the repo that downloads the exact Maven version the
+project needs, so nobody has to install Maven. `.mvn/wrapper/maven-wrapper.properties` pins the version.
+
+**Maven:** a Java build tool. `pom.xml` declares the project's coordinates, dependencies and plugins; Maven
+downloads dependencies to `~/.m2` and runs a fixed lifecycle (`compile`, `test`, `package`, `verify`, ...).
+
 **Monorepo:** one Git repository that contains several projects (here: backend, web, core) that are versioned
 and changed together.
 
@@ -68,6 +80,12 @@ role or visible text, not by internal implementation details. jest-dom adds matc
 
 **Repository (Git):** the `.git/` folder holding all commits, branches and history. The files around it are
 the **working tree**.
+
+**Spotless:** a build plugin that applies a code formatter. `spotless:apply` rewrites files, `spotless:check`
+fails the build if any file is not formatted. We use it with Palantir Java Format.
+
+**Spring Boot starter:** a dependency that bundles everything for one feature with compatible versions, e.g.
+`spring-boot-starter-webmvc` brings Spring MVC, an embedded Tomcat server and Jackson for JSON.
 
 **Token scopes:** the permissions an access token carries, for example `repo` (read/write repositories) or
 `workflow` (change CI workflow files).

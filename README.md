@@ -26,13 +26,22 @@ docs/            Architecture decisions (adr/), glossary, progress log
 
 ## Getting started
 
-_Full prerequisites coming in M0._ With Node.js 26 installed:
+_Full prerequisites coming in M0._ Web app and shared package (needs Node.js 26):
 
 ```sh
 npm install          # install all workspaces
 npm run dev -w web   # start the web app on http://localhost:5173
 npm test             # run all tests
 npm run lint         # lint the whole repo
+```
+
+Backend (needs Java 25; Maven is downloaded by the wrapper):
+
+```sh
+cd backend
+./mvnw spring-boot:run   # start the API on http://localhost:8080
+./mvnw verify            # compile, test and check formatting
+./mvnw spotless:apply    # format the Java code
 ```
 
 ## Architecture
