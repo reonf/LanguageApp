@@ -1,0 +1,64 @@
+# Continuous integration: every pull request and every push to main must build, lint and test cleanly.
+# The two jobs run in parallel; both are required checks for merging into main (ADR 0008).
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch: # allows a manual run from the Actions tab
+
+# Least privilege: the workflow can only read the repository.
+permissions:
+  contents: read
+
+# A new push to the same PR cancels the run that is now outdated. Runs on main always finish.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  web-core:
+    name: web + core
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      # Actions are pinned to a full commit SHA (a tag can be moved, a SHA can't); Dependabot updates them.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false # don't leave the Git token on disk for later steps
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc # same Node version as local development
+          cache: npm # reuse downloaded packages between runs (keyed on package-lock.json)
+
+      # `npm ci` installs exactly what package-lock.json records and fails if it is out of date.
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run format:check
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+
+  backend:
+    name: backend
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "25"
+          cache: maven # reuse ~/.m2 between runs (keyed on pom.xml)
+
+      # Compiles, runs the tests (Testcontainers uses the runner's Docker) and checks formatting.
+      # -B: batch mode, plain log output without progress bars.
+      - run: ./mvnw -B verify
