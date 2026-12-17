@@ -54,3 +54,7 @@ scanning. The repository is public, so GitHub Actions minutes, Dependabot and Co
 - The PostgreSQL image in `TestcontainersConfiguration` is not updated by Dependabot; keep it in step with
   `docker-compose.yml` by hand.
 - Secret scanning and push protection were already enabled by GitHub for this public repository.
+- Dependabot's Maven Wrapper updates regenerate `backend/mvnw.cmd` with CRLF line endings, bypassing
+  `.gitattributes`. Before merging such a PR, add a commit to its branch that runs
+  `git add --renormalize backend/mvnw.cmd`; don't rebase the branch locally (the CRLF file blocks the rebase), let
+  GitHub's rebase merge do it. First seen in PR #7.
