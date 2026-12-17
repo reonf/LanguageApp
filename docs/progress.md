@@ -63,11 +63,21 @@
   - Verified: lint, typecheck, tests (core 1, web 2), production build and format check pass; the dev server
     serves the app; probe files confirmed that `no-floating-promises` and `rules-of-hooks` fire.
 
+- **M0 step 4 merged** (PR #3).
+- **M0 step 5** on branch `feature/backend`: the Spring Boot backend
+  ([ADR 0006](adr/0006-backend-build-and-formatting.md)).
+  - Generated with Spring Initializr: Spring Boot 4.2.0, Java 25, Maven Wrapper (Maven 3.10.2), package
+    `io.github.reonf.languageapp`. Starters: Web MVC and Actuator only.
+  - `application.yml` exposes only `/actuator/health`, without details.
+  - Spotless with Palantir Java Format; its check runs in `./mvnw verify`.
+  - Tests (MockMvcTester): health reports `UP`, hides details, other actuator endpoints return 404.
+  - Verified: `./mvnw verify` passes (3 tests, format check); the packaged jar starts in about 2 s and
+    `/actuator/health` returns `UP`; a misformatted file fails `spotless:check`.
+
 ### Next
 
-- Open VS Code in WSL mode (`code ~/dev/LanguageApp` from the Ubuntu terminal) and install the extensions on
-  the WSL side, if not done yet.
-- M0 step 5: `backend` (Spring Boot). Decide Maven or Gradle first.
+- M0 step 6: Docker Compose with PostgreSQL; add JPA, Flyway and the PostgreSQL driver to the backend.
+- Open VS Code in WSL mode and install the extensions on the WSL side, if not done yet.
 
 ### Open questions
 
