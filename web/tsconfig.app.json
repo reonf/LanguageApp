@@ -1,0 +1,18 @@
+{
+  // The React app itself: runs in the browser.
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    // Only the web app opts into browser types; packages/core never does.
+    "lib": ["ES2023", "DOM"],
+    // Types for Vite-specific features: import.meta.env, importing images and CSS files.
+    "types": ["vite/client"],
+    // Compile JSX with React 17+'s automatic runtime (no `import React` needed in every file).
+    "jsx": "react-jsx",
+    // Forbid TypeScript-only runtime features (enums, namespaces) so every file is plain JS once types are removed.
+    "erasableSyntaxOnly": true,
+    // Vite does the actual compiling; tsc only type-checks.
+    "noEmit": true,
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo"
+  },
+  "include": ["src"]
+}
