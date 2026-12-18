@@ -2,11 +2,20 @@
 
 Terms introduced while building this project, in plain words. Alphabetical.
 
+**Access token:** a short-lived token (here: 1 hour) the app sends with each API request
+(`Authorization: Bearer ...`). For Auth0 it is a JWT the backend can verify without calling Auth0.
+
 **Actuator (Spring Boot):** a module that adds operational endpoints such as `/actuator/health`, which Docker and
 hosting platforms call to check whether the app is alive. Only expose what is needed: others can leak internals.
 
 **ADR (Architecture Decision Record):** a short document recording one technical decision: context, options,
 choice and consequences. Stored in `docs/adr/`.
+
+**Audience (`aud`):** the token claim naming which API a token is meant for. Our backend rejects tokens whose
+audience isn't `https://api.languageapp`, so a token for another API can't be replayed against ours.
+
+**Auth0:** a hosted identity provider (owned by Okta). It runs registration, login, password reset and attack
+protection, and issues tokens for our app.
 
 **Bundler:** a tool that combines many source files and their imports into a few optimised files the browser
 can load. Vite bundles with Rolldown for production builds.
@@ -57,12 +66,18 @@ running; for PostgreSQL, `pg_isready`.
 **Hook (React):** a function starting with `use` (`useState`, `useEffect`, ...) that gives a component state
 or side effects. Hooks must be called at the top level of a component, in the same order on every render.
 
+**Identity provider (IdP):** a service that authenticates users and tells other applications who they are, via
+standard protocols such as OpenID Connect.
+
 **Image (Docker):** a packaged, read-only template for a container, for example `postgres:18`. Comparable
 to a class, where the container is an object.
 
 **JAVA_HOME:** an environment variable pointing to the JDK folder. Build tools and IDEs use it to find Java.
 
 **JDK (Java Development Kit):** the Java compiler, runtime and tools. We use Eclipse Temurin 25 (LTS).
+
+**JIT (just-in-time) provisioning:** creating our own user record the first time a user calls the API with a
+valid token, instead of during a separate registration step in our backend.
 
 **JPA / Hibernate:** JPA is Java's standard API for mapping objects to tables (an ORM); Hibernate is the
 implementation Spring uses. Spring Data JPA generates repository queries on top of it.
@@ -72,6 +87,12 @@ HTML without a real browser.
 
 **JSX / TSX:** HTML-like syntax inside JavaScript/TypeScript (`<h1>Hello</h1>`) that compiles to React
 function calls. `.tsx` is a TypeScript file containing JSX.
+
+**JWKS (JSON Web Key Set):** the public keys an identity provider publishes at a well-known URL. Our backend
+uses them to check that a token was really signed by Auth0.
+
+**JWT (JSON Web Token):** a signed, base64-encoded JSON document with claims such as `sub` (who), `aud` (for
+which API) and `exp` (until when). Anyone can read it; only the key holder can sign it.
 
 **Line endings (LF / CRLF):** the invisible characters at the end of each line. Linux and macOS use LF;
 Windows traditionally uses CRLF. `.gitattributes` makes Git store LF in the repository.
@@ -99,6 +120,9 @@ and changed together.
 **npm:** Node's default package manager. `package.json` lists dependencies (like `pom.xml`), `node_modules/`
 holds them, `package-lock.json` pins exact versions.
 
+**OAuth 2.0 / OpenID Connect (OIDC):** OAuth 2.0 is the standard for getting access tokens to call an API; OIDC
+adds a standard way to log users in and learn who they are. Auth0 implements both.
+
 **OAuth device flow:** a login method for devices without a convenient browser (CLIs, TVs): the device shows a
 code, you approve it in a browser, and the device receives an access token.
 
@@ -108,14 +132,23 @@ Open terminals keep their old copy, so open a new one after installing tools.
 **Pinning (to a commit SHA):** referencing an action by its full commit hash instead of a tag. A tag can be moved
 to different code; a hash can't, which protects against supply-chain attacks.
 
+**PKCE (Proof Key for Code Exchange):** an addition to the OAuth login redirect that stops a stolen
+authorization code from being exchanged for tokens. Required for browser and mobile apps.
+
 **React Testing Library (RTL):** a library for testing components the way a user sees them: find elements by
 role or visible text, not by internal implementation details. jest-dom adds matchers like
 `toBeInTheDocument()`.
+
+**Refresh token rotation:** each refresh token can be used once and is replaced by a new one. If an old one is
+used again (a sign of theft), the whole chain is revoked.
 
 **Repository (Git):** the `.git/` folder holding all commits, branches and history. The files around it are
 the **working tree**.
 
 **Required status check:** a CI job that must pass before a pull request can be merged; set in a ruleset.
+
+**Resource server:** in OAuth terms, the API that receives access tokens and checks them. Our Spring Boot backend
+is one.
 
 **Ruleset (GitHub):** repository rules for branches, e.g. "changes to `main` only via pull request, CI must pass,
 no force pushes". The newer replacement for branch protection rules.

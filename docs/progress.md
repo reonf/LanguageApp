@@ -137,11 +137,21 @@ PostgreSQL. CI, CodeQL and Dependabot run on GitHub, and `main` only accepts gre
 - Check the newest versions before choosing, but prefer what the surrounding tools support.
 - Verify on a clean machine (fresh clone, CI), not only in the working copy.
 
+## Session 6 — 2026-12-18: M1 starts with Auth0
+
+### Done
+
+- Merged the first Dependabot PR (#7) after fixing its line endings, and the progress note (#9).
+- **Authentication decided: Auth0** instead of a self-built login
+  ([ADR 0009](adr/0009-authentication-with-auth0.md)). Universal Login with PKCE, `@auth0/auth0-react`, refresh
+  token rotation, Spring Security as an OAuth2 resource server, just-in-time user provisioning, `plan` kept in our
+  database. Tenant settings documented in [auth0-setup.md](auth0-setup.md).
+
 ### Next
 
-- M1: backend auth (register, login, refresh), user model with `plan`, OpenAPI spec, threat model, security
-  baseline (headers, CORS, rate limiting, RFC 9457 errors). Starts with design decisions: token storage,
-  password hashing, rate-limiting approach.
+- Reon creates the Auth0 development tenant following `docs/auth0-setup.md` and shares domain, client ID and API
+  identifier (not secrets).
+- M1 step 1: web login spike, tested on iPhone Safari and the installed PWA (the open risk in ADR 0009).
 - Open VS Code in WSL mode and install the extensions on the WSL side, if not done yet.
 
 ### Open questions
