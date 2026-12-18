@@ -38,6 +38,21 @@ Applications → Applications → Create Application → **Single Page Web Appli
 
 Production adds the deployed origin (M6) to the three URL lists.
 
+**Authorize the application for the API:** Applications → APIs → LanguageApp API → **Application Access**
+(older dashboards: "Applications" / "Machine to Machine Applications"): allow `LanguageApp Web` for **user access**,
+without client-credentials access and without scopes. Without this, login fails with `Client "…" is not authorized to
+access resource server "https://api.languageapp"`.
+
+**Troubleshooting:** the `/authorize` request can be tested without a browser; a correctly configured tenant answers
+with a redirect to `/u/login`, a misconfigured one with an error redirect or an error page:
+
+```sh
+curl -s -o /dev/null -w "%{http_code} %{redirect_url}\n" \
+  "https://<domain>/authorize?client_id=<client id>&redirect_uri=http%3A%2F%2Flocalhost%3A5173&response_type=code&scope=openid&audience=https%3A%2F%2Fapi.languageapp&code_challenge=E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM&code_challenge_method=S256"
+```
+
+Failed logins also appear in the Auth0 dashboard under **Monitoring → Logs**.
+
 The application has **no client secret in use**: a browser app can't keep one. Domain and client ID are public.
 
 ## 4. Connections
