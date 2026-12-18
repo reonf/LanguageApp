@@ -1,0 +1,10 @@
+{
+  "name": "LanguageApp",
+  "short_name": "LanguageApp",
+  "description": "Offline-first German vocabulary with spaced repetition",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff"
+}
