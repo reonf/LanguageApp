@@ -147,13 +147,25 @@ PostgreSQL. CI, CodeQL and Dependabot run on GitHub, and `main` only accepts gre
   token rotation, Spring Security as an OAuth2 resource server, just-in-time user provisioning, `plan` kept in our
   database. Tenant settings documented in [auth0-setup.md](auth0-setup.md).
 
+- **Auth0 dev tenant created** (`languageapp-dev`, EU) following `docs/auth0-setup.md`. Found and documented a
+  missing step: the API must authorize the SPA for user access ("Application Access"), otherwise login fails with
+  "not authorized to access resource server".
+- **M1 step 1 (login spike)** on branch `feature/auth0-login`, not yet pushed:
+  - `@auth0/auth0-react` with refresh token rotation and `localStorage` cache, no iframe fallback.
+  - Spike UI: log in/out, signed-in email, access-token audience and expiry. UI strings in `src/i18n/strings.ts`.
+  - Public dev-tenant settings committed in `web/.env.development` (`.gitignore` exception); typed `import.meta.env`.
+  - Minimal `manifest.webmanifest` (`display: standalone`) for the home-screen test; ngrok hosts allowed in Vite.
+  - Denied the advert-only postinstall script of `browser-tabs-lock` (`allowScripts` in `package.json`).
+  - 11 web tests (Auth0 mocked). Laptop test passed: sign-up, login, access token with our audience, reload.
+  - Lesson: test login in a real browser; VS Code's preview browser kept stale state.
+
 ### Next
 
-- Reon creates the Auth0 development tenant following `docs/auth0-setup.md` and shares domain, client ID and API
-  identifier (not secrets).
-- M1 step 1: web login spike, tested on iPhone Safari and the installed PWA (the open risk in ADR 0009).
-- Open VS Code in WSL mode and install the extensions on the WSL side, if not done yet.
+- Finish the login spike: Part B (ngrok account, authtoken, add the ngrok domain to Auth0's three URL lists) and
+  Part C (iPhone checklist: Safari reload and reopen, home-screen app reopen, logout). Record the results in ADR
+  0009, then open the PR.
+- M1 step 2: threat model.
 
 ### Open questions
 
-- None open. (Licence decided: none for now.)
+- Require verified email before sync works? (Auth0 sends verification mails; not enforced yet.)
