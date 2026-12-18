@@ -108,6 +108,10 @@
   - Fresh-clone test: cloned `main` from GitHub and followed the README; `npm ci`, all tests, `./mvnw verify`,
     Compose, backend health and the web dev server all worked.
   - `docs/ideas.md`: React Compiler, PostgreSQL 19 upgrade, a single source for the PostgreSQL image tag.
+  - Merged as PR #8.
+- **First Dependabot PR (#7)**, merged 2026-12-18: Maven Wrapper 3.10.2 → 3.10.3. Dependabot had committed
+  `backend/mvnw.cmd` with CRLF line endings, bypassing `.gitattributes`; a renormalising commit on its branch fixed
+  it before the merge. The procedure is recorded in ADR 0008.
 
 ## M0 retrospective
 
