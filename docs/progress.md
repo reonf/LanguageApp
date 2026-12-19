@@ -158,13 +158,13 @@ PostgreSQL. CI, CodeQL and Dependabot run on GitHub, and `main` only accepts gre
   - Denied the advert-only postinstall script of `browser-tabs-lock` (`allowScripts` in `package.json`).
   - 11 web tests (Auth0 mocked). Laptop test passed: sign-up, login, access token with our audience, reload.
   - Lesson: test login in a real browser; VS Code's preview browser kept stale state.
+  - **iPhone test passed** (2026-12-19, via ngrok): Safari login, access token, reload, reopen; home-screen app
+    login, reopen after closing, logout. ADR 0009's open risk is checked; re-test after deployment (M6).
 
 ### Next
 
-- Finish the login spike: Part B (ngrok account, authtoken, add the ngrok domain to Auth0's three URL lists) and
-  Part C (iPhone checklist: Safari reload and reopen, home-screen app reopen, logout). Record the results in ADR
-  0009, then open the PR.
-- M1 step 2: threat model.
+- M1 step 2: threat model (`docs/security/threat-model.md`), written together.
+- M1 step 3: backend resource server.
 
 ### Open questions
 

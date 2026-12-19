@@ -66,6 +66,9 @@ running; for PostgreSQL, `pg_isready`.
 **Hook (React):** a function starting with `use` (`useState`, `useEffect`, ...) that gives a component state
 or side effects. Hooks must be called at the top level of a component, in the same order on every render.
 
+**HTTPS tunnel (ngrok):** a service that gives a local dev server a public HTTPS address, so a phone can reach
+`localhost:5173`. We use ngrok's free fixed dev domain for iPhone testing.
+
 **Identity provider (IdP):** a service that authenticates users and tells other applications who they are, via
 standard protocols such as OpenID Connect.
 
@@ -153,11 +156,17 @@ is one.
 **Ruleset (GitHub):** repository rules for branches, e.g. "changes to `main` only via pull request, CI must pass,
 no force pushes". The newer replacement for branch protection rules.
 
+**Secure context:** a page served over HTTPS (or from `localhost`). Browsers only enable sensitive APIs there, such
+as the Web Crypto API that PKCE needs and service workers.
+
 **Spotless:** a build plugin that applies a code formatter. `spotless:apply` rewrites files, `spotless:check`
 fails the build if any file is not formatted. We use it with Palantir Java Format.
 
 **Spring Boot starter:** a dependency that bundles everything for one feature with compatible versions, e.g.
 `spring-boot-starter-webmvc` brings Spring MVC, an embedded Tomcat server and Jackson for JSON.
+
+**SSO session (Auth0):** Auth0's own login cookie. While it is valid, "Log in" returns immediately without
+showing the login page; logging out of the app also ends it.
 
 **Supply-chain attack:** compromising software through something it depends on (a library, a build tool, a CI
 action) instead of attacking it directly.
@@ -171,8 +180,14 @@ tests, so tests run against the real database instead of a fake or an in-memory 
 **Type-aware linting:** lint rules that ask the TypeScript compiler for the type of each expression, so they
 can catch bugs such as a Promise that is never awaited. Slower than syntax-only rules.
 
+**Universal Login:** Auth0's hosted login and sign-up page. The app redirects there instead of showing its own
+password form, so passwords never touch our code.
+
 **Vite:** the frontend build tool: a fast development server with hot reloading, plus a production build
 that bundles and minifies the app. Vitest reuses its configuration.
+
+**Web app manifest:** a JSON file (`manifest.webmanifest`) describing an installable web app: name, start URL,
+icons, and `display: standalone`, which opens it without the browser's address bar.
 
 **winget:** the Windows package manager, used to install developer tools from the command line.
 

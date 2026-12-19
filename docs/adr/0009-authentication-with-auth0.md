@@ -50,9 +50,12 @@ Use **Auth0** as the OpenID Connect identity provider.
   the security baseline. Password hashing and our own token rotation are no longer built.
 - Login needs a network connection; studying does not. The app remembers the signed-in user locally and syncs once
   tokens can be refreshed again.
-- **Open risk:** login and token renewal in Safari on iOS, especially in the installed home-screen PWA. It is tested
-  on a real iPhone in the first M1 step, before anything is built on top. The fallback is an Auth0 custom domain
-  on the app's own site.
+- **Risk checked:** login and token renewal in Safari on iOS, especially in the installed home-screen PWA. Tested
+  on a real iPhone on 2026-12-19 (M1 login spike, served over an ngrok HTTPS tunnel): login, obtaining an access
+  token for our API, reload, closing and reopening Safari, and closing and reopening the home-screen app all kept
+  the session; logout worked. Re-test after deployment (M6), because the production origin and the full PWA
+  (service worker) differ from the spike. The fallback, if it ever breaks, is an Auth0 custom domain on the app's
+  own site.
 - The Auth0 tenant configuration lives outside the repository and is documented in `docs/auth0-setup.md`. Domain,
   client ID and audience are not secrets for a public browser app; no client secret is used.
 - Deployment (M6) must allow the Auth0 callback and logout URLs for the production origin.
