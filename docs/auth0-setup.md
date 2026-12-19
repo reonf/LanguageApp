@@ -36,7 +36,9 @@ Applications → Applications → Create Application → **Single Page Web Appli
 | Refresh token inactivity lifetime | 30 days                 | Log in again after a month of not using the app |
 | Refresh token absolute lifetime   | 90 days                 | Log in again at least every three months        |
 
-Production adds the deployed origin (M6) to the three URL lists.
+Production adds the deployed origin (M6) to the three URL lists. For testing on a phone during development, add
+your personal ngrok dev domain (`https://<name>.ngrok-free.app`) to the same three lists and run `ngrok http 5173`
+next to `npm run dev -w web`; the Vite dev server already allows ngrok hosts.
 
 **Authorize the application for the API:** Applications → APIs → LanguageApp API → **Application Access**
 (older dashboards: "Applications" / "Machine to Machine Applications"): allow `LanguageApp Web` for **user access**,
