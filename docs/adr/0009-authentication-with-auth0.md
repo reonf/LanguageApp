@@ -59,5 +59,8 @@ Use **Auth0** as the OpenID Connect identity provider.
 - The Auth0 tenant configuration lives outside the repository and is documented in `docs/auth0-setup.md`. Domain,
   client ID and audience are not secrets for a public browser app; no client secret is used.
 - Deployment (M6) must allow the Auth0 callback and logout URLs for the production origin.
+- **Email verification is not required in v1** (decided 2026-12-19): the `email_verified` flag is stored, email is
+  never used as an identity or for automatic account linking, and the decision is revisited before a public launch.
+  Requiring it later for sync needs an Auth0 Action that adds `email_verified` to the access token.
 - Vendor lock-in is limited: the backend relies on standard OpenID Connect and JWT validation, so another
   provider could replace Auth0 by changing configuration and the frontend SDK.

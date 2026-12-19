@@ -72,6 +72,9 @@ or side effects. Hooks must be called at the top level of a component, in the sa
 **Identity provider (IdP):** a service that authenticates users and tells other applications who they are, via
 standard protocols such as OpenID Connect.
 
+**IDOR / BOLA (Broken Object-Level Authorization):** accessing someone else's data by changing an ID in a
+request (`/cards/123` → `/cards/124`). The top risk in the OWASP API Security Top 10.
+
 **Image (Docker):** a packaged, read-only template for a container, for example `postgres:18`. Comparable
 to a class, where the container is an object.
 
@@ -111,6 +114,9 @@ project needs, so nobody has to install Maven. `.mvn/wrapper/maven-wrapper.prope
 
 **Maven:** a Java build tool. `pom.xml` declares the project's coordinates, dependencies and plugins; Maven
 downloads dependencies to `~/.m2` and runs a fixed lifecycle (`compile`, `test`, `package`, `verify`, ...).
+
+**Mermaid:** a text format for diagrams inside Markdown (` ```mermaid `). GitHub renders it as a picture, so
+diagrams live in Git and are reviewed like code.
 
 **Monorepo:** one Git repository that contains several projects (here: backend, web, core) that are versioned
 and changed together.
@@ -168,14 +174,23 @@ fails the build if any file is not formatted. We use it with Palantir Java Forma
 **SSO session (Auth0):** Auth0's own login cookie. While it is valid, "Log in" returns immediately without
 showing the login page; logging out of the app also ends it.
 
+**STRIDE:** a threat-modelling checklist: Spoofing, Tampering, Repudiation, Information disclosure, Denial of
+service, Elevation of privilege. Applied to each trust boundary.
+
 **Supply-chain attack:** compromising software through something it depends on (a library, a build tool, a CI
 action) instead of attacking it directly.
 
 **Testcontainers:** a library that starts real services (here PostgreSQL) in throwaway Docker containers for
 tests, so tests run against the real database instead of a fake or an in-memory substitute.
 
+**Threat model:** a document answering: what are we building, what can go wrong, what are we doing about it,
+and did we do a good job. Ours is `docs/security/threat-model.md`.
+
 **Token scopes:** the permissions an access token carries, for example `repo` (read/write repositories) or
 `workflow` (change CI workflow files).
+
+**Trust boundary:** a line where data passes between parts with different levels of trust, e.g. browser → API.
+Everything crossing it must be checked on the receiving side.
 
 **Type-aware linting:** lint rules that ask the TypeScript compiler for the type of each expression, so they
 can catch bugs such as a Promise that is never awaited. Slower than syntax-only rules.
