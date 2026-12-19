@@ -161,11 +161,17 @@ PostgreSQL. CI, CodeQL and Dependabot run on GitHub, and `main` only accepts gre
   - **iPhone test passed** (2026-12-19, via ngrok): Safari login, access token, reload, reopen; home-screen app
     login, reopen after closing, logout. ADR 0009's open risk is checked; re-test after deployment (M6).
 
+- Merged PR #11 (login spike), 2026-12-19.
+- **Email verification decided:** not required in v1; revisit before public launch (recorded in ADR 0009).
+- **M1 step 2 (threat model)** on branch `feature/threat-model`: `docs/security/threat-model.md` with a Mermaid
+  data-flow diagram, assets, actors, assumptions, a STRIDE table per trust boundary (TB1 Auth0, TB2 API, TB3
+  database, TB4 device, TB5 supply chain) with status per mitigation, and accepted risks. Draft for Reon's review.
+
 ### Next
 
-- M1 step 2: threat model (`docs/security/threat-model.md`), written together.
-- M1 step 3: backend resource server.
+- Reon reviews the threat model (accepted risks especially); then merge.
+- M1 step 3: backend resource server (threats B1, B9, B11 partly).
 
 ### Open questions
 
-- Require verified email before sync works? (Auth0 sends verification mails; not enforced yet.)
+- None open.
