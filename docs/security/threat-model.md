@@ -91,20 +91,20 @@ script running in the page.
 
 ### TB2: Browser ↔ API
 
-| ID  | STRIDE | Threat                                                             | Mitigation                                                                                                     | Status   |
-| --- | ------ | ------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------- | -------- |
-| B1  | S      | Forged, expired or foreign tokens (`alg: none`, other tenant/API)  | Resource server checks signature (JWKS, RS256 only), `iss`, `aud`, `exp`; one test per rejection               | ✅       |
-| B2  | I/E    | IDOR: user A reads or edits user B's cards by ID                   | User ID only from the verified token; every query scoped by it; 404 for foreign IDs; scoping test per endpoint | 🔜 M1–M2 |
-| B3  | E      | Mass assignment: `"plan": "PRO"`, `"userId"`, `"source"` in a body | Request DTOs with explicit fields; server-controlled fields never bound                                        | 🔜 M1–M2 |
-| B4  | E      | Bypassing limits or paid features by editing the client            | Entitlements enforced on the server; the client only displays them                                             | 🔜 M1    |
-| B5  | T      | Invalid data: unknown enums, 10 MB strings, `reviewedAt` in 2099   | Bean Validation on every DTO; max lengths; `reviewedAt` window; server-side `receivedAt`                       | 🔜 M2/M5 |
-| B6  | T      | Fabricated review history (cheating own schedule)                  | Only affects the user's own data; validated ranges; server keeps `receivedAt`                                  | ⚠️       |
-| B7  | T      | Replayed or duplicated sync requests                               | Idempotency on client-generated event UUIDs, unique per user; foreign UUIDs rejected                           | 🔜 M5    |
-| B8  | D      | Huge sync batches, request floods                                  | Body size cap, max events per batch with pagination, rate limiting per user/IP                                 | 🔜 M1/M5 |
-| B9  | I      | Error responses leak stack traces or internals                     | RFC 9457 Problem Details with generic messages; details only in server logs; no tokens in logs                 | 🔜 M1    |
-| B10 | I      | Actuator or other internal endpoints exposed                       | Only `/actuator/health`, without details; tested                                                               | ✅       |
-| B11 | S/T    | Another website calls the API with the user's browser (CORS abuse) | CORS allows only our frontend origin; bearer tokens (not cookies) are not sent automatically                   | 🔜 M1    |
-| B12 | R      | A user disputes a change ("I never deleted that")                  | Append-only review events; soft deletes with timestamps; server logs with user ID (no content)                 | 🔜 M2/M5 |
+| ID  | STRIDE | Threat                                                             | Mitigation                                                                                                     | Status                      |
+| --- | ------ | ------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------- | --------------------------- |
+| B1  | S      | Forged, expired or foreign tokens (`alg: none`, other tenant/API)  | Resource server checks signature (JWKS, RS256 only), `iss`, `aud`, `exp`; one test per rejection               | ✅                          |
+| B2  | I/E    | IDOR: user A reads or edits user B's cards by ID                   | User ID only from the verified token; every query scoped by it; 404 for foreign IDs; scoping test per endpoint | 🔜 M2 (identity part ✅ M1) |
+| B3  | E      | Mass assignment: `"plan": "PRO"`, `"userId"`, `"source"` in a body | Request DTOs with explicit fields; server-controlled fields never bound                                        | 🔜 M1–M2                    |
+| B4  | E      | Bypassing limits or paid features by editing the client            | Entitlements enforced on the server; the client only displays them                                             | 🔜 M1                       |
+| B5  | T      | Invalid data: unknown enums, 10 MB strings, `reviewedAt` in 2099   | Bean Validation on every DTO; max lengths; `reviewedAt` window; server-side `receivedAt`                       | 🔜 M2/M5                    |
+| B6  | T      | Fabricated review history (cheating own schedule)                  | Only affects the user's own data; validated ranges; server keeps `receivedAt`                                  | ⚠️                          |
+| B7  | T      | Replayed or duplicated sync requests                               | Idempotency on client-generated event UUIDs, unique per user; foreign UUIDs rejected                           | 🔜 M5                       |
+| B8  | D      | Huge sync batches, request floods                                  | Body size cap, max events per batch with pagination, rate limiting per user/IP                                 | 🔜 M1/M5                    |
+| B9  | I      | Error responses leak stack traces or internals                     | RFC 9457 Problem Details with generic messages; details only in server logs; no tokens in logs                 | 🔜 M1                       |
+| B10 | I      | Actuator or other internal endpoints exposed                       | Only `/actuator/health`, without details; tested                                                               | ✅                          |
+| B11 | S/T    | Another website calls the API with the user's browser (CORS abuse) | CORS allows only our frontend origin; bearer tokens (not cookies) are not sent automatically                   | 🔜 M1                       |
+| B12 | R      | A user disputes a change ("I never deleted that")                  | Append-only review events; soft deletes with timestamps; server logs with user ID (no content)                 | 🔜 M2/M5                    |
 
 ### TB3: API ↔ PostgreSQL
 

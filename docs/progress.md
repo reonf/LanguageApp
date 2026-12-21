@@ -185,9 +185,24 @@ PostgreSQL. CI, CodeQL and Dependabot run on GitHub, and `main` only accepts gre
   expired, wrong audience, wrong issuer, untrusted key, `alg: none` and tampered tokens rejected with 401. Threat
   B1 is now ✅. Actuator endpoints other than health: 401 without a token, 404 with one.
 
+- Merged PR #13; dismissed CodeQL's "CSRF disabled" alert as a false positive (bearer tokens, no cookies).
+
+### M1 step 4 (users and just-in-time provisioning)
+
+- First migration `V1__create_users.sql`: `id`, `auth0_subject` (unique), `plan` (`FREE`/`PRO`, default `FREE`),
+  `created_at`. No `email` column yet: access tokens carry no email, and no v1 feature needs one. Add it with an
+  Auth0 Action claim when a feature does.
+- `user/` package: `AppUser` entity, `UserRepository` with a race-safe `INSERT ... ON CONFLICT DO NOTHING`,
+  `UserProvisioningService`, and a `CurrentUser` controller parameter that comes only from the verified token.
+- `GET /api/me` now returns `{id, plan}` (DTO; the Auth0 subject stays on the server).
+- Tokens must carry a non-empty `sub` of at most 255 characters.
+- Tests: first request creates a FREE user, repeat requests reuse it, each subject gets its own user, 8 simultaneous
+  first requests create exactly one row. The two-user (alice/bob, expect 404) pattern is documented in
+  `UserProvisioningTests` and gets its first real use with cards in M2. 22 backend tests.
+
 ### Next
 
-- M1 step 4: `users` table, just-in-time provisioning from `sub`, real `GET /api/me`, IDOR test pattern.
+- M1 step 5: entitlements service (backend + web), reads `plan`, no limits yet.
 
 ### Open questions
 

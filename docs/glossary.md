@@ -86,6 +86,10 @@ to a class, where the container is an object.
 
 **JDK (Java Development Kit):** the Java compiler, runtime and tools. We use Eclipse Temurin 25 (LTS).
 
+**Race condition:** a bug where the result depends on the timing of two things running at once. Example: phone
+and laptop both make their first request, both see "no user yet", both insert. We avoid it with an
+`INSERT ... ON CONFLICT DO NOTHING` plus a unique column, so the database decides who wins.
+
 **JIT (just-in-time) provisioning:** creating our own user record the first time a user calls the API with a
 valid token, instead of during a separate registration step in our backend.
 
