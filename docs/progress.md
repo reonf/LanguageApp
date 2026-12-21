@@ -200,9 +200,20 @@ PostgreSQL. CI, CodeQL and Dependabot run on GitHub, and `main` only accepts gre
   first requests create exactly one row. The two-user (alice/bob, expect 404) pattern is documented in
   `UserProvisioningTests` and gets its first real use with cards in M2. 22 backend tests.
 
+- Merged PR #14.
+
+### M1 step 5 (entitlements)
+
+- Feature-based entitlements ([ADR 0010](adr/0010-feature-based-entitlements.md)): backend `Feature` enum
+  (`EXTRA_SESSIONS`, `HIGHER_NEW_CARD_LIMIT`, `PHOTO_IMPORT`) and `EntitlementService` mapping plan → features. v1:
+  every plan gets everything. Due reviews are deliberately not a feature.
+- `GET /api/me` now returns `{id, plan, features}`.
+- `@languageapp/core`: `Entitlements` type and `hasFeature` (false while unknown), display only. The web app starts
+  calling `/api/me` once CORS (step 6) and the generated client (step 7) exist.
+
 ### Next
 
-- M1 step 5: entitlements service (backend + web), reads `plan`, no limits yet.
+- M1 step 6: security baseline (RFC 9457 errors, security headers/CSP, CORS for the web origin, rate limiting).
 
 ### Open questions
 
