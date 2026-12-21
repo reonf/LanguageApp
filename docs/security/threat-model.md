@@ -93,7 +93,7 @@ script running in the page.
 
 | ID  | STRIDE | Threat                                                             | Mitigation                                                                                                     | Status   |
 | --- | ------ | ------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------- | -------- |
-| B1  | S      | Forged, expired or foreign tokens (`alg: none`, other tenant/API)  | Resource server checks signature (JWKS, RS256 only), `iss`, `aud`, `exp`; one test per rejection               | 🔜 M1    |
+| B1  | S      | Forged, expired or foreign tokens (`alg: none`, other tenant/API)  | Resource server checks signature (JWKS, RS256 only), `iss`, `aud`, `exp`; one test per rejection               | ✅       |
 | B2  | I/E    | IDOR: user A reads or edits user B's cards by ID                   | User ID only from the verified token; every query scoped by it; 404 for foreign IDs; scoping test per endpoint | 🔜 M1–M2 |
 | B3  | E      | Mass assignment: `"plan": "PRO"`, `"userId"`, `"source"` in a body | Request DTOs with explicit fields; server-controlled fields never bound                                        | 🔜 M1–M2 |
 | B4  | E      | Bypassing limits or paid features by editing the client            | Entitlements enforced on the server; the client only displays them                                             | 🔜 M1    |

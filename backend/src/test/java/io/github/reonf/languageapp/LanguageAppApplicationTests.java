@@ -2,11 +2,14 @@ package io.github.reonf.languageapp;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import io.github.reonf.languageapp.auth.TestJwtDecoderConfiguration;
+import io.github.reonf.languageapp.auth.TestJwts;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.context.annotation.Import;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.web.servlet.assertj.MockMvcTester;
@@ -14,7 +17,7 @@ import org.springframework.test.web.servlet.assertj.MockMvcTester;
 /** Starts the full application context against a real PostgreSQL and checks it is healthy. */
 @SpringBootTest
 @AutoConfigureMockMvc
-@Import(TestcontainersConfiguration.class)
+@Import({TestcontainersConfiguration.class, TestJwtDecoderConfiguration.class})
 class LanguageAppApplicationTests {
 
     @Autowired
@@ -38,8 +41,16 @@ class LanguageAppApplicationTests {
     }
 
     @Test
-    void otherActuatorEndpointsAreNotExposed() {
-        assertThat(mvc.get().uri("/actuator/env")).hasStatus(HttpStatus.NOT_FOUND);
+    void otherActuatorEndpointsRequireAToken() {
+        assertThat(mvc.get().uri("/actuator/env")).hasStatus(HttpStatus.UNAUTHORIZED);
+    }
+
+    @Test
+    void otherActuatorEndpointsAreNotExposedEvenWithAToken() {
+        assertThat(mvc.get()
+                        .uri("/actuator/env")
+                        .header(HttpHeaders.AUTHORIZATION, "Bearer " + TestJwts.signedValid("auth0|alice")))
+                .hasStatus(HttpStatus.NOT_FOUND);
     }
 
     @Test

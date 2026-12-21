@@ -169,8 +169,25 @@ PostgreSQL. CI, CodeQL and Dependabot run on GitHub, and `main` only accepts gre
 
 ### Next
 
-- Reon reviews the threat model (accepted risks especially); then merge.
-- M1 step 3: backend resource server (threats B1, B9, B11 partly).
+- Merged the threat model (PR #12). Reon asked for less setup ceremony: the original M1 plan stays, but setup work is
+  done with brief reports instead of step-by-step involvement.
+
+## Session 7 — 2026-12-21: M1 step 3 (backend resource server)
+
+### Done
+
+- Spring Security as an OAuth2 resource server (`backend/.../auth/`): every request needs a valid Auth0 access token
+  except `GET /actuator/health`. Stateless, CSRF off (bearer tokens, not cookies).
+- Token checks: RS256 signature against Auth0's JWKS (fetched lazily, so startup needs no network), `iss`, `aud`
+  (`https://api.languageapp`) and `exp`. Settings in `languageapp.auth.*`, validated at startup.
+- `GET /api/me` returns the token's subject (becomes the real user endpoint in step 4).
+- Tests mint tokens with a throwaway RSA key and use the production validation rules: valid token accepted; missing,
+  expired, wrong audience, wrong issuer, untrusted key, `alg: none` and tampered tokens rejected with 401. Threat
+  B1 is now ✅. Actuator endpoints other than health: 401 without a token, 404 with one.
+
+### Next
+
+- M1 step 4: `users` table, just-in-time provisioning from `sub`, real `GET /api/me`, IDOR test pattern.
 
 ### Open questions
 

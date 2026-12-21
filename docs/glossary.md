@@ -32,6 +32,10 @@ uses HikariCP (`HikariPool-1` in the logs).
 **Container:** a running, isolated instance of an image. It has its own filesystem and processes but shares
 the host's kernel, so it starts in seconds (unlike a full virtual machine).
 
+**CSRF (Cross-Site Request Forgery):** another website makes the user's browser send a request to our API, and
+the browser attaches the user's cookies automatically. Our API authenticates with a bearer token in the
+`Authorization` header, which browsers never attach on their own, so Spring's CSRF protection is switched off.
+
 **Database migration:** a versioned SQL script that changes the schema one step (create a table, add a column).
 Applied in order and never edited afterwards, so every database reaches the same state.
 
@@ -96,6 +100,9 @@ function calls. `.tsx` is a TypeScript file containing JSX.
 
 **JWKS (JSON Web Key Set):** the public keys an identity provider publishes at a well-known URL. Our backend
 uses them to check that a token was really signed by Auth0.
+
+**JWT `alg: none`:** an unsigned token whose header claims "no algorithm". Some old libraries accepted it as valid,
+which let anyone forge tokens. Our decoder only accepts RS256, and a test proves `none` is rejected.
 
 **JWT (JSON Web Token):** a signed, base64-encoded JSON document with claims such as `sub` (who), `aud` (for
 which API) and `exp` (until when). Anyone can read it; only the key holder can sign it.

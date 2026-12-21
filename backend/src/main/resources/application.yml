@@ -20,6 +20,15 @@ spring:
     # written. Prevents hidden lazy-loading queries during JSON serialisation.
     open-in-view: false
 
+# Access-token validation (ADR 0009). Defaults point at the Auth0 development tenant; these values are
+# public. Deployments override them with LANGUAGEAPP_AUTH_ISSUER_URI and LANGUAGEAPP_AUTH_AUDIENCE.
+languageapp:
+  auth:
+    # Must match the token's `iss` claim exactly, including the trailing slash.
+    issuer-uri: https://languageapp-dev.eu.auth0.com/
+    # Our API identifier in Auth0; must appear in the token's `aud` claim.
+    audience: https://api.languageapp
+
 management:
   endpoints:
     web:
