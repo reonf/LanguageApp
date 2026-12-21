@@ -211,9 +211,26 @@ PostgreSQL. CI, CodeQL and Dependabot run on GitHub, and `main` only accepts gre
 - `@languageapp/core`: `Entitlements` type and `hasFeature` (false while unknown), display only. The web app starts
   calling `/api/me` once CORS (step 6) and the generated client (step 7) exist.
 
+- Merged PR #15.
+
+### M1 step 6 (security baseline)
+
+- [ADR 0011](adr/0011-api-security-baseline.md). `SecurityConfig` moved to a new `security/` package.
+- RFC 9457 Problem Details for all errors (`error/ApiExceptionHandler`); unexpected errors return a generic 500.
+- Security headers: Spring defaults plus an API CSP (`default-src 'none'; frame-ancestors 'none'`) and
+  `Referrer-Policy: no-referrer`.
+- CORS for `/api/**` from `languageapp.cors.allowed-origins` (default `http://localhost:5173`).
+- Rate limiting: Bucket4j + Caffeine (approved), 120 requests/minute per user or IP, health exempt, 429 +
+  `Retry-After`.
+- Tests: headers, HSTS over HTTPS, CORS allowed/rejected, 404 and 500 as Problem Details without internals, rate
+  limit per user and per IP. 37 backend tests.
+- Deferred on purpose: body size cap (M2, first endpoints with bodies), web-app CSP (M6 hosting), forwarded headers
+  for real client IPs (M6).
+
 ### Next
 
-- M1 step 6: security baseline (RFC 9457 errors, security headers/CSP, CORS for the web origin, rate limiting).
+- M1 step 7: OpenAPI spec (springdoc) and a generated TypeScript client in `packages/core`; web app calls
+  `GET /api/me`.
 
 ### Open questions
 
