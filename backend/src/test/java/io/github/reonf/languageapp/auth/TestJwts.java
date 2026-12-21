@@ -55,6 +55,11 @@ public final class TestJwts {
         }
     }
 
+    /** An {@code Authorization} header value with a valid token for {@code subject}. */
+    public static String bearer(String subject) {
+        return "Bearer " + signedValid(subject);
+    }
+
     public static String signedValid(String subject) {
         return sign(validClaims(subject).build(), TRUSTED_KEY);
     }

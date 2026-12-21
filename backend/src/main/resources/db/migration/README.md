@@ -6,4 +6,4 @@ the `flyway_schema_history` table.
 - Name files `V<number>__<description>.sql`, e.g. `V1__create_users.sql` (two underscores).
 - Never edit a migration that has been applied anywhere: Flyway checks each file's checksum and refuses to start
   if it changed. Fix mistakes with a new migration.
-- The first migration arrives in M1 (users table).
+- `V1__create_users.sql`: the users table (M1).

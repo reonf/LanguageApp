@@ -34,12 +34,19 @@ class AccessTokenSecurityTests {
     }
 
     @Test
-    void validTokenIsAcceptedAndIdentityComesFromItsSubject() {
-        assertThat(getMe(TestJwts.signedValid("auth0|alice")))
-                .hasStatus(HttpStatus.OK)
-                .bodyJson()
-                .extractingPath("$.subject")
-                .isEqualTo("auth0|alice");
+    void validTokenIsAccepted() {
+        assertThat(getMe(TestJwts.signedValid("auth0|alice"))).hasStatus(HttpStatus.OK);
+    }
+
+    @Test
+    void tokenWithoutSubjectIsRejected() {
+        JWTClaimsSet claims = TestJwts.validClaims("auth0|alice").subject(null).build();
+        assertThat(getMe(TestJwts.sign(claims, TestJwts.TRUSTED_KEY))).hasStatus(HttpStatus.UNAUTHORIZED);
+    }
+
+    @Test
+    void tokenWithOversizedSubjectIsRejected() {
+        assertThat(getMe(TestJwts.signedValid("auth0|" + "x".repeat(250)))).hasStatus(HttpStatus.UNAUTHORIZED);
     }
 
     @Test
