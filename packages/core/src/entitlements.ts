@@ -4,13 +4,13 @@
 // what to show (e.g. hide a button the user cannot use), so editing it locally unlocks nothing.
 // Code asks `hasFeature(...)` and never checks the plan name, so pricing can change on the server alone.
 //
-// These names mirror the backend's Feature enum. Step 7 (generated API client) will replace the
-// hand-written copy with types generated from the OpenAPI spec.
+// Plan and Feature come from the types generated from the backend's OpenAPI spec, so they cannot
+// drift from the server's enums.
+import type { MeResponse } from "./api";
 
-export type Plan = "FREE" | "PRO";
+export type Plan = MeResponse["plan"];
 
-export type Feature =
-  "EXTRA_SESSIONS" | "HIGHER_NEW_CARD_LIMIT" | "PHOTO_IMPORT";
+export type Feature = MeResponse["features"][number];
 
 export interface Entitlements {
   readonly plan: Plan;

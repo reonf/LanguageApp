@@ -9,9 +9,11 @@
   "scripts": {
     "test": "vitest run",
     "test:watch": "vitest",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "api:generate": "openapi-typescript openapi.json -o src/api/schema.ts"
   },
   "devDependencies": {
+    "openapi-typescript": "^7.13.0",
     "vitest": "^5.1.2"
   }
 }

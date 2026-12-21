@@ -227,10 +227,27 @@ PostgreSQL. CI, CodeQL and Dependabot run on GitHub, and `main` only accepts gre
 - Deferred on purpose: body size cap (M2, first endpoints with bodies), web-app CSP (M6 hosting), forwarded headers
   for real client IPs (M6).
 
+- Merged PR #16 (CodeQL CSRF alert re-raised after the file move; dismissed again as a false positive).
+
+### M1 step 7 (OpenAPI contract and typed client)
+
+- [ADR 0012](adr/0012-openapi-contract-and-generated-types.md): springdoc (code-first) → committed
+  `packages/core/openapi.json` → openapi-typescript types in `packages/core/src/api/schema.ts` → openapi-fetch client
+  in the web app. Dependencies approved: springdoc-openapi 3.3.0, openapi-typescript, openapi-fetch.
+- Drift checks: `OpenApiSpecTests` (spec vs. Java code) and a CI step (types vs. spec). `npm run api:update`
+  regenerates both.
+- `Plan`/`Feature` in core now come from the generated types instead of a hand-written copy.
+- The web app shows the plan and features from `GET /api/me` after login (`VITE_API_BASE_URL`).
+- Smoke-tested against a running backend: 401 without a token, CORS preflight allowed for the web origin and
+  rejected for others. 39 backend tests, 22 web + core tests.
+
+**M1 is complete** once this is merged.
+
 ### Next
 
-- M1 step 7: OpenAPI spec (springdoc) and a generated TypeScript client in `packages/core`; web app calls
-  `GET /api/me`.
+- Reon: optional browser check (backend + web running, log in, plan shows "FREE").
+- M2: card and tag CRUD, offline-first in IndexedDB; backend card endpoints (first real IDOR tests, body size cap).
+  Decisions needed at the start: IndexedDB wrapper (Dexie?), routing, styling, state management.
 
 ### Open questions
 

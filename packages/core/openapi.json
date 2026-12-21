@@ -1,0 +1,67 @@
+{
+  "openapi" : "3.1.0",
+  "info" : {
+    "title" : "LanguageApp API",
+    "version" : "v1"
+  },
+  "servers" : [ {
+    "url" : "/"
+  } ],
+  "security" : [ {
+    "auth0" : [ ]
+  } ],
+  "paths" : {
+    "/api/me" : {
+      "get" : {
+        "operationId" : "getMe",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/MeResponse"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "summary" : "The signed-in user's id, plan and features; creates the user on first call",
+        "tags" : [ "me-controller" ]
+      }
+    }
+  },
+  "components" : {
+    "schemas" : {
+      "MeResponse" : {
+        "type" : "object",
+        "properties" : {
+          "features" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string",
+              "enum" : [ "EXTRA_SESSIONS", "HIGHER_NEW_CARD_LIMIT", "PHOTO_IMPORT" ]
+            }
+          },
+          "id" : {
+            "type" : "string",
+            "format" : "uuid"
+          },
+          "plan" : {
+            "type" : "string",
+            "enum" : [ "FREE", "PRO" ]
+          }
+        },
+        "required" : [ "features", "id", "plan" ]
+      }
+    },
+    "securitySchemes" : {
+      "auth0" : {
+        "bearerFormat" : "JWT",
+        "description" : "Auth0 access token for audience https://api.languageapp",
+        "scheme" : "bearer",
+        "type" : "http"
+      }
+    }
+  }
+}

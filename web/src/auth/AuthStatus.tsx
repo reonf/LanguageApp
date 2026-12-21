@@ -2,6 +2,7 @@
 // our API can be obtained. Replaced by the real app shell once screens exist.
 import { useAuth0 } from "@auth0/auth0-react";
 import { useState } from "react";
+import { AccountInfo } from "../api/AccountInfo";
 import { strings } from "../i18n/strings";
 import { decodeJwtClaims, type DisplayClaims } from "./decodeJwtClaims";
 
@@ -50,6 +51,7 @@ export function AuthStatus() {
   return (
     <section>
       <p>{strings.signedInAs(user?.email ?? "?")}</p>
+      <AccountInfo />
       <button type="button" onClick={() => void checkToken()}>
         {strings.checkToken}
       </button>{" "}
