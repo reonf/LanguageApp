@@ -32,6 +32,13 @@ uses HikariCP (`HikariPool-1` in the logs).
 **Container:** a running, isolated instance of an image. It has its own filesystem and processes but shares
 the host's kernel, so it starts in seconds (unlike a full virtual machine).
 
+**CORS (Cross-Origin Resource Sharing):** browser rules for when a page from one origin (e.g. our web app) may
+read responses from another (our API). The API names the allowed origins; the browser asks first with a
+"preflight" `OPTIONS` request. CORS protects users' browsers, not the API: curl ignores it.
+
+**CSP (Content-Security-Policy):** a response header telling the browser which scripts, styles and frames a
+page may load. It limits the damage of XSS. Our API sends the strictest policy because it serves only JSON.
+
 **CSRF (Cross-Site Request Forgery):** another website makes the user's browser send a request to our API, and
 the browser attaches the user's cookies automatically. Our API authenticates with a bearer token in the
 `Authorization` header, which browsers never attach on their own, so Spring's CSRF protection is switched off.
@@ -86,6 +93,9 @@ to a class, where the container is an object.
 
 **JDK (Java Development Kit):** the Java compiler, runtime and tools. We use Eclipse Temurin 25 (LTS).
 
+**Rate limiting / token bucket:** capping how many requests a caller may make. A token bucket holds up to N
+tokens, refills steadily, and each request takes one; an empty bucket means 429 Too Many Requests.
+
 **Race condition:** a bug where the result depends on the timing of two things running at once. Example: phone
 and laptop both make their first request, both see "no user yet", both insert. We avoid it with an
 `INSERT ... ON CONFLICT DO NOTHING` plus a unique column, so the database decides who wins.
@@ -104,6 +114,9 @@ function calls. `.tsx` is a TypeScript file containing JSX.
 
 **JWKS (JSON Web Key Set):** the public keys an identity provider publishes at a well-known URL. Our backend
 uses them to check that a token was really signed by Auth0.
+
+**Problem Details (RFC 9457):** the standard JSON format for HTTP API errors (`type`, `title`, `status`,
+`detail`), sent as `application/problem+json`.
 
 **JWT `alg: none`:** an unsigned token whose header claims "no algorithm". Some old libraries accepted it as valid,
 which let anyone forge tokens. Our decoder only accepts RS256, and a test proves `none` is rejected.
