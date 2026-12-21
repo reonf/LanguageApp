@@ -82,6 +82,15 @@ class UserProvisioningTests {
     }
 
     @Test
+    void meListsThePlansFeatures() {
+        assertThat(getMeAs(newSubject()))
+                .bodyJson()
+                .extractingPath("$.features")
+                .asArray()
+                .containsExactly("EXTRA_SESSIONS", "HIGHER_NEW_CARD_LIMIT", "PHOTO_IMPORT");
+    }
+
+    @Test
     void laterRequestsReturnTheSameUser() {
         String alice = newSubject();
         assertThat(idOf(getMeAs(alice))).isEqualTo(idOf(getMeAs(alice)));
