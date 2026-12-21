@@ -35,6 +35,10 @@ jobs:
 
       # `npm ci` installs exactly what package-lock.json records and fails if it is out of date.
       - run: npm ci
+      # The committed TypeScript API types must match the committed OpenAPI spec (the backend job checks
+      # that the spec matches the Java code). Fix locally with `npm run api:update`.
+      - name: Generated API types are up to date
+        run: npm run api:generate && git diff --exit-code packages/core/src/api
       - run: npm run lint
       - run: npm run format:check
       - run: npm run typecheck

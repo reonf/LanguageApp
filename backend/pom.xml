@@ -24,6 +24,7 @@
         <spotless.version>3.12.0</spotless.version>
         <palantir-java-format.version>2.103.0</palantir-java-format.version>
         <bucket4j.version>8.23.0</bucket4j.version>
+        <springdoc.version>3.3.0</springdoc.version>
     </properties>
 
     <!-- No <version> tags needed: the Spring Boot parent manages them. -->
@@ -47,6 +48,13 @@
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-validation</artifactId>
+        </dependency>
+        <!-- springdoc-openapi: generates the OpenAPI spec (the backend/frontend contract) from the controllers.
+             The "api" starter serves only the JSON spec, no Swagger UI. -->
+        <dependency>
+            <groupId>org.springdoc</groupId>
+            <artifactId>springdoc-openapi-starter-webmvc-api</artifactId>
+            <version>${springdoc.version}</version>
         </dependency>
         <!-- Rate limiting: Bucket4j provides the token-bucket algorithm (not managed by Spring Boot, hence the version). -->
         <dependency>

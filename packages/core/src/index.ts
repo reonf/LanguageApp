@@ -8,3 +8,4 @@ export {
   type Plan,
   hasFeature,
 } from "./entitlements";
+export type { MeResponse, paths } from "./api";

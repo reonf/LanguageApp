@@ -65,19 +65,23 @@ npm run dev -w web                       # in a second terminal: web app on http
 docker compose down                      # stop PostgreSQL when done (data is kept)
 ```
 
+Log in on the web app (Auth0 dev tenant, see [docs/auth0-setup.md](docs/auth0-setup.md)); it then shows your plan
+and features from `GET /api/me`, which proves the whole chain from login to backend.
+
 The development database settings have working defaults. To change them, copy `.env.example` to `.env`
 (git-ignored) and follow the comments in it.
 
 ### Everyday commands
 
-| Command                                 | What it does                                           |
-| --------------------------------------- | ------------------------------------------------------ |
-| `npm run lint`                          | ESLint (type-aware) across the TypeScript code         |
-| `npm run format` / `format:check`       | Prettier: rewrite / only check formatting              |
-| `npm run typecheck`                     | TypeScript compiler checks for all workspaces          |
-| `npm test` / `npm run build`            | Tests / production build for all workspaces            |
-| `./mvnw verify` (in `backend/`)         | Compile, test and check Java formatting (what CI runs) |
-| `./mvnw spotless:apply` (in `backend/`) | Format the Java code                                   |
+| Command                                 | What it does                                                                     |
+| --------------------------------------- | -------------------------------------------------------------------------------- |
+| `npm run lint`                          | ESLint (type-aware) across the TypeScript code                                   |
+| `npm run format` / `format:check`       | Prettier: rewrite / only check formatting                                        |
+| `npm run typecheck`                     | TypeScript compiler checks for all workspaces                                    |
+| `npm test` / `npm run build`            | Tests / production build for all workspaces                                      |
+| `./mvnw verify` (in `backend/`)         | Compile, test and check Java formatting (what CI runs)                           |
+| `./mvnw spotless:apply` (in `backend/`) | Format the Java code                                                             |
+| `npm run api:update`                    | After changing an endpoint: regenerate the OpenAPI spec and TypeScript API types |
 
 CI runs the same checks on every pull request; `main` only accepts changes that pass them.
 
@@ -87,13 +91,19 @@ _Coming later: architecture diagram and the offline-first sync design._
 
 ## Security
 
-The full approach (threat model, authorization, validation, rate limiting) arrives with M1. In place already:
+The client is treated as untrusted: the server never relies on the frontend for validation, permissions or limits.
+Threats and their mitigations are tracked in the [threat model](docs/security/threat-model.md). In place:
 
-- CodeQL static analysis of the Java, TypeScript and workflow code on every pull request.
-- Dependabot version updates and security alerts for npm, Maven, GitHub Actions and Docker images.
-- GitHub Actions pinned to commit SHAs, with read-only workflow permissions.
-- Secret scanning with push protection; secrets live in git-ignored `.env` files, never in the repository.
-- The only public backend endpoint is a health check that reveals no details.
+- **Authentication** by Auth0 (Universal Login, PKCE, refresh-token rotation). The API is an OAuth2 resource server
+  that checks each access token's signature, issuer, audience and expiry; tests cover every rejection case.
+- **Authorization:** the user ID comes only from the verified token, never from the request.
+- **Entitlements** are decided on the server; the web app only displays them.
+- **Errors** follow RFC 9457 Problem Details and never expose internals.
+- **Security headers** (strict CSP for the API, HSTS, nosniff, frame and referrer policies) and **CORS** limited to
+  the web app's origin.
+- **Rate limiting** per user (or IP) with 429 and `Retry-After`.
+- **Supply chain:** CodeQL, Dependabot, SHA-pinned GitHub Actions with read-only permissions, secret scanning with
+  push protection; secrets only in git-ignored `.env` files.
 
 ## Architecture decisions
 
@@ -107,6 +117,10 @@ Significant decisions are recorded as [ADRs](docs/adr/):
 6. [Backend build and formatting](docs/adr/0006-backend-build-and-formatting.md)
 7. [Local database with Docker Compose](docs/adr/0007-local-database-with-docker-compose.md)
 8. [CI and supply-chain security](docs/adr/0008-ci-and-supply-chain-security.md)
+9. [Authentication with Auth0](docs/adr/0009-authentication-with-auth0.md)
+10. [Feature-based entitlements](docs/adr/0010-feature-based-entitlements.md)
+11. [API security baseline](docs/adr/0011-api-security-baseline.md)
+12. [OpenAPI contract and generated TypeScript types](docs/adr/0012-openapi-contract-and-generated-types.md)
 
 ## Licence
 

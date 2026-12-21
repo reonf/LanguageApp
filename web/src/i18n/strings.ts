@@ -11,4 +11,8 @@ export const strings = {
   tokenExpires: "Expires",
   tokenError: (message: string) => `Could not get an access token: ${message}`,
   authError: (message: string) => `Login problem: ${message}`,
+  accountLoading: "Loading your account…",
+  accountError: (message: string) => `Could not load your account: ${message}`,
+  plan: "Plan",
+  features: "Features",
 } as const;

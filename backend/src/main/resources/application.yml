@@ -37,6 +37,14 @@ languageapp:
   rate-limit:
     requests-per-minute: 120
 
+# OpenAPI spec at /v3/api-docs (requires a token like every endpoint). Sorted, pretty output keeps the
+# committed packages/core/openapi.json diff-friendly.
+springdoc:
+  writer-with-default-pretty-printer: true
+  writer-with-order-by-keys: true
+  paths-to-match: /api/**
+  default-produces-media-type: application/json
+
 management:
   endpoints:
     web:

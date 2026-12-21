@@ -5,6 +5,8 @@ import { App } from "./App";
 
 // Replace the Auth0 SDK with a fake: tests must never contact the real tenant.
 vi.mock("@auth0/auth0-react", () => ({ useAuth0: vi.fn() }));
+// The account panel calls the backend; covered by its own tests (api/AccountInfo.test.tsx).
+vi.mock("./api/useMe", () => ({ useMe: () => ({ status: "loading" }) }));
 
 type Auth0State = ReturnType<typeof useAuth0>;
 

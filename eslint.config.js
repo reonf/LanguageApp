@@ -11,7 +11,12 @@ import tseslint from "typescript-eslint";
 
 export default defineConfig([
   // Never lint generated output or the Java backend.
-  globalIgnores(["**/dist/", "**/coverage/", "backend/"]),
+  globalIgnores([
+    "**/dist/",
+    "**/coverage/",
+    "backend/",
+    "packages/core/src/api/schema.ts",
+  ]),
 
   // ESLint's own recommended rules for JavaScript (unused variables, unreachable code, ...).
   js.configs.recommended,

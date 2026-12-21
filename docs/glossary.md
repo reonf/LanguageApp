@@ -93,13 +93,6 @@ to a class, where the container is an object.
 
 **JDK (Java Development Kit):** the Java compiler, runtime and tools. We use Eclipse Temurin 25 (LTS).
 
-**Rate limiting / token bucket:** capping how many requests a caller may make. A token bucket holds up to N
-tokens, refills steadily, and each request takes one; an empty bucket means 429 Too Many Requests.
-
-**Race condition:** a bug where the result depends on the timing of two things running at once. Example: phone
-and laptop both make their first request, both see "no user yet", both insert. We avoid it with an
-`INSERT ... ON CONFLICT DO NOTHING` plus a unique column, so the database decides who wins.
-
 **JIT (just-in-time) provisioning:** creating our own user record the first time a user calls the API with a
 valid token, instead of during a separate registration step in our backend.
 
@@ -115,9 +108,6 @@ function calls. `.tsx` is a TypeScript file containing JSX.
 **JWKS (JSON Web Key Set):** the public keys an identity provider publishes at a well-known URL. Our backend
 uses them to check that a token was really signed by Auth0.
 
-**Problem Details (RFC 9457):** the standard JSON format for HTTP API errors (`type`, `title`, `status`,
-`detail`), sent as `application/problem+json`.
-
 **JWT `alg: none`:** an unsigned token whose header claims "no algorithm". Some old libraries accepted it as valid,
 which let anyone forge tokens. Our decoder only accepts RS256, and a test proves `none` is rejected.
 
@@ -130,14 +120,14 @@ Windows traditionally uses CRLF. `.gitattributes` makes Git store LF in the repo
 **LTS (Long-Term Support):** a release line that gets security fixes for years. Preferred for projects
 over the newest, short-lived release.
 
+**Maven:** a Java build tool. `pom.xml` declares the project's coordinates, dependencies and plugins; Maven
+downloads dependencies to `~/.m2` and runs a fixed lifecycle (`compile`, `test`, `package`, `verify`, ...).
+
 **Maven coordinates (groupId, artifactId, version):** the three values that identify a Java library or project,
 e.g. `io.github.reonf:languageapp-backend:0.0.1-SNAPSHOT`. `SNAPSHOT` marks a version still in development.
 
 **Maven Wrapper (`mvnw`):** a small script committed to the repo that downloads the exact Maven version the
 project needs, so nobody has to install Maven. `.mvn/wrapper/maven-wrapper.properties` pins the version.
-
-**Maven:** a Java build tool. `pom.xml` declares the project's coordinates, dependencies and plugins; Maven
-downloads dependencies to `~/.m2` and runs a fixed lifecycle (`compile`, `test`, `package`, `verify`, ...).
 
 **Mermaid:** a text format for diagrams inside Markdown (` ```mermaid `). GitHub renders it as a picture, so
 diagrams live in Git and are reviewed like code.
@@ -159,6 +149,10 @@ adds a standard way to log users in and learn who they are. Auth0 implements bot
 **OAuth device flow:** a login method for devices without a convenient browser (CLIs, TVs): the device shows a
 code, you approve it in a browser, and the device receives an access token.
 
+**OpenAPI:** a standard, machine-readable description of an HTTP API (paths, parameters, request and response
+shapes). Ours is generated from the Spring controllers (code-first) and committed as the contract; the TypeScript
+types are generated from it, so client and server cannot drift apart unnoticed.
+
 **PATH:** an environment variable listing the folders the shell searches for commands like `node` or `java`.
 Open terminals keep their old copy, so open a new one after installing tools.
 
@@ -167,6 +161,16 @@ to different code; a hash can't, which protects against supply-chain attacks.
 
 **PKCE (Proof Key for Code Exchange):** an addition to the OAuth login redirect that stops a stolen
 authorization code from being exchanged for tokens. Required for browser and mobile apps.
+
+**Problem Details (RFC 9457):** the standard JSON format for HTTP API errors (`type`, `title`, `status`,
+`detail`), sent as `application/problem+json`.
+
+**Race condition:** a bug where the result depends on the timing of two things running at once. Example: phone
+and laptop both make their first request, both see "no user yet", both insert. We avoid it with an
+`INSERT ... ON CONFLICT DO NOTHING` plus a unique column, so the database decides who wins.
+
+**Rate limiting / token bucket:** capping how many requests a caller may make. A token bucket holds up to N
+tokens, refills steadily, and each request takes one; an empty bucket means 429 Too Many Requests.
 
 **React Testing Library (RTL):** a library for testing components the way a user sees them: find elements by
 role or visible text, not by internal implementation details. jest-dom adds matchers like
